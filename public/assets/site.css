@@ -622,6 +622,15 @@ time,
 .detail-list p {
   margin-bottom: 0.375rem;
 }
+.detail-list .funding-lead {
+  color: #000;
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.funding-lead > strong {
+  font-weight: 700;
+}
 .cv-document {
   padding: 1.25rem 0;
   border-top: 0.0625rem solid var(--rule);

@@ -1,5 +1,7 @@
 # Website Plan
 
+The HTML CV funding hierarchy is verified; see history.md.
+
 The 2026 IJOC award and certificate are verified; see history.md.
 
 Home portrait contact icons are verified; see history.md.

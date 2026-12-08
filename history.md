@@ -1,5 +1,9 @@
 # Website History
 
+## Role-first research funding
+
+The HTML CV now leads each grant with the faculty role, sponsor, period and amount in black body-size type, with the full line bold for PI grants only. The title and any linked title follow on the next line. Verified all seven records in mobile and desktop Firefox, preserving the PDF and the rest of the CV page.
+
 ## IJOC Meritorious Reviewer Award
 
 Added the 2026 recognition to Home and CV awards with the official IJOC roster link. The December 8 News entry displays a rendering of the owner's certificate and links to the original PDF. Verified pixel equivalence, the rebuilt CV's page 4 hyperlink, preservation of the prior content, and Home/CV/News at 390 and 1440 pixels in Firefox.
