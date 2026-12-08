@@ -618,18 +618,22 @@ time,
 .student-highlights {
   margin-block: 1rem 0;
 }
-.detail-list h3,
-.detail-list p {
-  margin-bottom: 0.375rem;
+.funding-list {
+  list-style-type: disc;
 }
-.detail-list .funding-lead {
+.funding-list > li + li {
+  margin-top: 1rem;
+}
+.funding-list .funding-lead {
   color: #000;
   font-size: var(--text-body);
-  font-weight: 400;
-  line-height: 1.5;
-}
-.funding-lead > strong {
   font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 0.375rem;
+}
+.funding-list > li > ul {
+  list-style-type: circle;
+  margin-bottom: 0;
 }
 .cv-document {
   padding: 1.25rem 0;

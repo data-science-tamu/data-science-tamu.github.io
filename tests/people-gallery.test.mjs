@@ -74,7 +74,8 @@ test("CV omits populated experience while preserving escaped funding, service, l
     assert.ok(!cv.includes(escape(text)), text);
   assert.match(cv, /<h2>Research Funding<\/h2>/);
   assert.match(cv, /<h2>Professional Service<\/h2>/);
-  assert.match(cv, /<p><a href="https:\/\/example.test\/award\?a=1&amp;b=2">Example project &lt;title&gt;<\/a><\/p>/);
+  assert.match(cv, /<ul><li><a href="https:\/\/example.test\/award\?a=1&amp;b=2">Example project &lt;title&gt;<\/a><\/li><li>Example details &amp; scope<\/li><\/ul>/);
+  assert.ok(cv.includes('<ul><li>Project without optional details</li></ul>'));
   assert.ok(cv.indexOf("Example PI role") < cv.indexOf("Example project &lt;title&gt;"));
   assert.match(cv, /<li>Example service &lt;plain&gt;<\/li>/);
   assert.ok(cv.includes('href="' + site.cv + '" download>Download CV PDF'));

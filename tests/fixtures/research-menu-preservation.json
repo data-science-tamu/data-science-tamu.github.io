@@ -63,14 +63,14 @@
     "public/assets/images/research-1-ea37ce2933.png": "ea37ce2933b4ed547ebc5000005ba6d214e3aff83124955790e45fd894d05b10",
     "public/assets/images/sina-qcre-2025-certificate.jpg": "a02c4d4ec4c6e10d91020cb49d9043357a8300e09b55ffcf6918fb36a63bf842",
     "public/assets/images/sina-qcre-2025-group.jpg": "4d17f556f26fd771c878f906faf42f2d16bacf34f260ae0dcfa6997a0c99b1a0",
-    "public/assets/site.css": "22ff0f694286a10edb3d6f9f48c83bd156b7b8e021da827e8cec632482ac0e5a",
+    "public/assets/site.css": "73dcc40722bc158ac0be81c5c9381632a1267f320b285be45d21fd07193eb25c",
     "public/assets/site.js": "de5fbcddb149f5125710146a640594f8a3a9327a8f363098a4638087a9d50887",
     "public/favicon.svg": "d1845914e2458ab704c12edb93b21edcad1467302dc5be27bd1343fbf734001d"
   },
   "bodies": {
     "/": "8c436f2fdc399e9b55ba69de57f34423b526087e0e8eb27d0efc148abbca0246",
     "/people/": "147bdc5ce6181b46aa02e90a6b0dea064798cddfe72bca4d41ddfebc601ce913",
-    "/cv/": "8c69f4a874dc1b80283c2eca819cd37883eec9ffae45e233d1a9a683e9fae6e4",
+    "/cv/": "3f40f7f1267d357a49c3dc80d36f358050eeb2daa2f2a4932ba45d30f10b45a3",
     "/research/": "e08683bb8f2c17489770408ce2eb1d3f07bbd1b05c3cf191e1a44c76e66ac742",
     "/news/": "fa364586f8ddde666a60f5ca22c308b7d77c55d2b271b9d6ecd40a1be608afc8",
     "/publication/": "4eadd6feb7b5fd283512b954a67a37fcb6a4ae501079e9d5dbbc7556b2893db0",
@@ -80,7 +80,7 @@
   },
   "builtBodies": {
     "404.html": "ba803cbe7e98d2c60014490e63e8d9c077d6dc62f9040634f8a752652e3ca3c8",
-    "cv/index.html": "8c69f4a874dc1b80283c2eca819cd37883eec9ffae45e233d1a9a683e9fae6e4",
+    "cv/index.html": "3f40f7f1267d357a49c3dc80d36f358050eeb2daa2f2a4932ba45d30f10b45a3",
     "index.html": "8c436f2fdc399e9b55ba69de57f34423b526087e0e8eb27d0efc148abbca0246",
     "news/index.html": "fa364586f8ddde666a60f5ca22c308b7d77c55d2b271b9d6ecd40a1be608afc8",
     "people/index.html": "147bdc5ce6181b46aa02e90a6b0dea064798cddfe72bca4d41ddfebc601ce913",
