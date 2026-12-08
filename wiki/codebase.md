@@ -1,5 +1,7 @@
 # Codebase Guide
 
+The HTML CV's `fundingItem` renderer in [`src/templates.mjs`](../src/templates.mjs) reads the faculty role from [`content/lab.json`](../content/lab.json), not the collaborator notes. An exact `PI` role emphasizes the full funding heading. Scoped styles in [`public/assets/site.css`](../public/assets/site.css) keep all funding headings black at body size.
+
 The 2026 IJOC recognition uses the shared faculty awards list and the News image array in `content/lab.json`. Its certificate PDF and rendered PNG live in `public/assets/documents/` and `public/assets/images/`, respectively; `tests/ijoc-expectations.mjs` isolates those additions for historical snapshot checks.
 
 ## Ownership and Reading Order

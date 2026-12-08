@@ -1,5 +1,7 @@
 # Academic Website Release Tasks
 
+- [x] Verify funding header order, PI-only emphasis, black body-size text, existing links and mobile wrapping.
+
 - [x] Verify the IJOC award links, News image, certificate PDF and updated CV before release.
 
 - [x] Verify the Home portrait contact links, keyboard order and mobile layout.
