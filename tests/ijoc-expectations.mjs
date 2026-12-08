@@ -11,8 +11,8 @@ const linked = `<a href="${roster}">${title}</a>`;
 export const award = { text: `${title}, ${journal}, 2026`, html: `${linked}, <em>${journal}</em>, 2026` };
 export const news = {
   date: '2026.12.08',
-  html: `Jaesung Lee received the 2026 ${linked} from the <em>${journal}</em> for his peer review work. <a href="${pdf}">View the certificate (PDF)</a>.`,
-  text: `Jaesung Lee received the 2026 ${title} from the ${journal} for his peer review work. View the certificate (PDF).`,
+  html: `Dr. Lee received the 2026 ${linked} from the <em>${journal}</em>. <a href="${pdf}">View the certificate (PDF)</a>.`,
+  text: `Dr. Lee received the 2026 ${title} from the ${journal}. View the certificate (PDF).`,
   images: [image],
 };
 
@@ -52,7 +52,7 @@ export function priorHtml(html, route) {
   if (route === '/news/') {
     const fragment = html.match(/<article class="news-entry" id="news-2026-12-08">[\s\S]*?<\/article>/)?.[0];
     assert.ok(fragment);
-    assert.equal(createHash('sha256').update(fragment).digest('hex'), '1fe82c1bedebdd9b0a1401c57a2820a02e8fd5385fc76f08db259ee0c886659c');
+    assert.equal(createHash('sha256').update(fragment).digest('hex'), 'a9ab2eb532b80c01f1a8ebc6aa2828c307f27a316303d2d2a7c7bdd69aa3d33d');
     html = html.replace(fragment, '');
   }
   return html;
