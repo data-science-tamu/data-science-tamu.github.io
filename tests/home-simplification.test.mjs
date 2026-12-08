@@ -13,7 +13,8 @@ import { homeIconCaption, normalizeHomeIconsHtml } from "./home-icon-expectation
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
-const lab = read("content/lab.json"), site = read("content/site.json");
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(read("content/lab.json")), site = read("content/site.json");
 const baseline = read("tests/fixtures/home-preservation.json");
 const img = imageRenderer(path.join(root, "public"));
 const pages = templates.createPages(site, lab, img);

@@ -99,6 +99,10 @@
     ],
     "awards": [
       {
+        "text": "Meritorious Reviewer Award, INFORMS Journal on Computing, 2026",
+        "html": "<a href=\"https://pubsonline.informs.org/page/ijoc/merit-reviewer\">Meritorious Reviewer Award</a>, <em>INFORMS Journal on Computing</em>, 2026"
+      },
+      {
         "text": "QSR Best Student Paper Competition Finalist (Ph.D. Advisee: Tatthapong Srikitrungruang), INFORMS Annual Meeting, 2026",
         "html": "<a href=\"https://connect.informs.org/discussion/informs-2026-best-student-paper-competition-finalists\">QSR Best Student Paper Competition</a> Finalist (Ph.D. Advisee: Tatthapong Srikitrungruang), INFORMS Annual Meeting, 2026"
       },
@@ -926,6 +930,14 @@
     }
   ],
   "news": [
+    {
+      "date": "2026.12.08",
+      "html": "Jaesung Lee received the 2026 <a href=\"https://pubsonline.informs.org/page/ijoc/merit-reviewer\">Meritorious Reviewer Award</a> from the <em>INFORMS Journal on Computing</em> for his peer review work. <a href=\"/assets/documents/ijoc-meritorious-reviewer-2026.pdf\">View the certificate (PDF)</a>.",
+      "text": "Jaesung Lee received the 2026 Meritorious Reviewer Award from the INFORMS Journal on Computing for his peer review work. View the certificate (PDF).",
+      "images": [
+        "/assets/images/ijoc-meritorious-reviewer-2026.png"
+      ]
+    },
     {
       "date": "2026",
       "html": "Dr. Lee was elected as a Council Member of the <a href=\"https://connect.informs.org/qsr/officers\">INFORMS Quality, Statistics, and Reliability (QSR) Section</a> for the 2026–2028 term.",

@@ -1,5 +1,7 @@
 # Website Plan
 
+The 2026 IJOC award and certificate are verified; see history.md.
+
 Home portrait contact icons are verified; see history.md.
 
 Home and HTML CV course bullets, and the CV award bullets, are verified; see history.md.

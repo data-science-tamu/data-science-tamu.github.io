@@ -1,5 +1,7 @@
 # Academic Website Release Tasks
 
+- [x] Verify the IJOC award links, News image, certificate PDF and updated CV before release.
+
 - [x] Verify the Home portrait contact links, keyboard order and mobile layout.
 
 - [x] Verify course and award bullets and their nested details on desktop and mobile.

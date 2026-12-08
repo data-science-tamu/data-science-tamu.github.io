@@ -1,4 +1,5 @@
 import test from "node:test";
+import { beforeIjoc, priorHtml } from './ijoc-expectations.mjs';
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -232,7 +233,7 @@ test("repeated build is byte-identical", () => {
 });
 
 test("every substantive source paragraph is retained on its owning page", () => {
-  assertSourceCoverage(JSON.parse(read("content/lab.json")), htmlAt);
+  assertSourceCoverage(beforeIjoc(JSON.parse(read("content/lab.json"))), htmlAt);
 });
 
 test("home title and faculty footer come from maintained content", async () => {
@@ -283,7 +284,8 @@ test("actual build includes all approved browse routes, canonical links and unch
   const home = JSON.parse(read("tests/fixtures/home-preservation.json"));
   for (const [file, digest] of Object.entries(baseline.builtBodies)) {
     const renderedBody = read('dist/' + file).match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
-    const body = file === "index.html" ? normalizeHomeIconsHtml(renderedBody) : renderedBody;
+    const previous = priorHtml(renderedBody, '/' + file.replace('index.html', ''));
+    const body = file === "index.html" ? normalizeHomeIconsHtml(previous) : previous;
     assert.equal(createHash("sha256").update(normalizePastRosterHtml(normalizeContactEducationHtml(normalizeMontagueDetailsHtml(normalizeResearchFieldLists(normalizeCourseBulletsHtml(body, file === "cv/index.html" ? "/cv/" : "/")))))).digest("hex"), file === "index.html" ? home.homeBodySha256 : digest, file);
   }
   assert.equal(read("dist/assets/research-index.css"), read("src/research-index.css"));
@@ -299,7 +301,7 @@ test("preview preserves built HTML guards with approved People output, exact CV 
     .map((file) => path.relative(path.join(root, "dist"), file)).filter((file) => file !== 'index.html').sort();
   assert.deepEqual(documents, Object.keys(baseline.documents).sort());
   for (const file of documents)
-    assert.equal(createHash("sha256").update(normalizePastRosterHtml(normalizeContactEducationHtml(normalizeMontagueDetailsHtml(normalizeCourseBulletsHtml(read('dist/' + file), file === "cv/index.html" ? "/cv/" : "/"))))).digest("hex"), baseline.documents[file], file);
+    assert.equal(createHash("sha256").update(normalizePastRosterHtml(normalizeContactEducationHtml(normalizeMontagueDetailsHtml(normalizeCourseBulletsHtml(priorHtml(read('dist/' + file), '/' + file.replace('index.html', '')), file === "cv/index.html" ? "/cv/" : "/"))))).digest("hex"), baseline.documents[file], file);
   const chrome = read('dist/index.html').replace(/<main\b[^>]*>[\s\S]*?<\/main>/, '<main></main>');
   assert.equal(createHash("sha256").update(chrome).digest("hex"), baseline.homeChromeSha256);
 });

@@ -9,7 +9,8 @@ import { normalizeCorrectionsForBaseline } from "./correction-expectations.mjs";
 import { newsPhotos, normalizeNewsPhotosForBaseline } from "./news-photo-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const labText = fs.readFileSync(path.join(root, "content/lab.json"), "utf8");
+import { priorRaw } from './ijoc-expectations.mjs';
+const labText = priorRaw(fs.readFileSync(path.join(root, "content/lab.json"), "utf8"));
 const lab = JSON.parse(labText);
 const site = JSON.parse(fs.readFileSync(path.join(root, "content/site.json"), "utf8"));
 const sha256 = value => createHash("sha256").update(value).digest("hex");

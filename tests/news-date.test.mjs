@@ -13,7 +13,8 @@ import {
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const lab = JSON.parse(read("content/lab.json"));
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(JSON.parse(read("content/lab.json")));
 const render = (data = lab) => createPages(
   JSON.parse(read("content/site.json")), data, imageRenderer(path.join(root, "public")),
 );

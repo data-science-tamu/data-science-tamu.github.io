@@ -9,7 +9,8 @@ import { normalizeRefreshForBaseline } from "./refresh-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const lab = JSON.parse(read("content/lab.json"));
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(JSON.parse(read("content/lab.json")));
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const prior = [
   { src: "/assets/images/people-1-c060cdafd7.jpg", caption: "INFORMS Annual Meeting 2024 (Seattle, WA)" },

@@ -1,5 +1,9 @@
 # Website History
 
+## IJOC Meritorious Reviewer Award
+
+Added the 2026 recognition to Home and CV awards with the official IJOC roster link. The December 8 News entry displays a rendering of the owner's certificate and links to the original PDF. Verified pixel equivalence, the rebuilt CV's page 4 hyperlink, preservation of the prior content, and Home/CV/News at 390 and 1440 pixels in Firefox.
+
 ## Home Portrait Contact Icons
 
 Replaced the email address beneath the Home portrait with the existing Email,

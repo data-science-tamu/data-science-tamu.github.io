@@ -1,6 +1,6 @@
 {
   "path": "public/assets/documents/jaesung-lee-cv.pdf",
-  "bytes": 168006,
-  "sha256": "e81477423b15ae658c527f6a902b82416d473e93c67b84daaca3fc9f402e98b5",
-  "description": "Owner-approved current 10-page CV, verified 2026-11-06 from authoritative local LaTeX with TeX Live 2025. Adds IEEE Transactions on Neural Networks and Learning Systems immediately after INFORMS Journal on Computing in the journal/conference reviewer list. This is the sole body addition; all prior corrections and URI destinations are unchanged. Original capture provenance remains immutable."
+  "bytes": 168573,
+  "sha256": "5c2803fc430766b227113e9c777a09d18dfc4a3d66514e2769557a905e07d608",
+  "description": "Current 10-page CV rebuilt from the owner's LaTeX on 2026-12-08. The Meritorious Reviewer Award in Honors links to the official INFORMS Journal on Computing roster."
 }

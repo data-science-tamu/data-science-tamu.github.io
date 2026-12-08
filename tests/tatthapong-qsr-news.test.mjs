@@ -12,7 +12,8 @@ import { newsPhotos } from "./news-photo-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const lab = JSON.parse(read("content/lab.json"));
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(JSON.parse(read("content/lab.json")));
 const announcement = "https://connect.informs.org/discussion/informs-2026-best-student-paper-competition-finalists";
 const competition = "2026 INFORMS QSR Best Student Paper Competition";
 const approvedText = "Ph.D. student Tatthapong Srikitrungruang was selected as a finalist in the 2026 INFORMS QSR Best Student Paper Competition. Tatthapong presented this work at the 2026 INFORMS Annual Meeting in San Francisco. Congratulations, Tatthapong!";

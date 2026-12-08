@@ -8,7 +8,8 @@ import { imageRenderer } from "../src/helpers.mjs";
 import { corrections, normalizeCorrectionsForBaseline } from "./correction-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const raw = fs.readFileSync(path.join(root, "content/lab.json"), "utf8");
+import { priorRaw } from './ijoc-expectations.mjs';
+const raw = priorRaw(fs.readFileSync(path.join(root, "content/lab.json"), "utf8"));
 const lab = JSON.parse(raw);
 const site = JSON.parse(fs.readFileSync(path.join(root, "content/site.json"), "utf8"));
 const sha256 = value => createHash("sha256").update(value).digest("hex");

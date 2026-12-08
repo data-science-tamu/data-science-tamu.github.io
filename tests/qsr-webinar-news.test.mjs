@@ -11,7 +11,8 @@ import { newsPhotos, normalizeNewsPhotosForBaseline } from "./news-photo-expecta
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const lab = JSON.parse(read("content/lab.json"));
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(JSON.parse(read("content/lab.json")));
 const before = JSON.parse(read("tests/fixtures/qsr-webinar-before.json"));
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const title = "Robust Inference of Unseen Heterogeneous Physical Properties from Imperfect Data: A Unified Probabilistic Physics-Informed Machine Learning Framework";
