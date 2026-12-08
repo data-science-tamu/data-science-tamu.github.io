@@ -1,5 +1,7 @@
 # Codebase Guide
 
+The 2026 IJOC recognition uses the shared faculty awards list and the News image array in `content/lab.json`. Its certificate PDF and rendered PNG live in `public/assets/documents/` and `public/assets/images/`, respectively; `tests/ijoc-expectations.mjs` isolates those additions for historical snapshot checks.
+
 ## Ownership and Reading Order
 
 This independent repository owns only the Data Science Lab website. Follow root `AGENTS.md`; the parent owns independent final QA, commits, GitHub settings, integration and deployment. No shared runtime/profile or AI-Research-Assistant dependency belongs in this project.

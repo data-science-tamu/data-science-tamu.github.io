@@ -11,7 +11,8 @@ import { approvedCourses, courseDetail, teachingHtml, historicalTeachingHtml, cv
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
-const lab = read("content/lab.json"), site = read("content/site.json");
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(read("content/lab.json")), site = read("content/site.json");
 const img = imageRenderer(path.join(root, "public"));
 const render = (data = lab) => createPages(site, data, img);
 const pages = render();

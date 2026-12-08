@@ -11,7 +11,8 @@ import { montagueParent, montagueDetail } from "./award-detail-expectations.mjs"
 import { flatCourses, courseParent, courseDetail } from "./course-bullet-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const lab = JSON.parse(fs.readFileSync(path.join(root,"content/lab.json"),"utf8"));
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(JSON.parse(fs.readFileSync(path.join(root,"content/lab.json"),"utf8")));
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 const plain = html => html.replace(/<[^>]*>/g, "").replaceAll("&amp;","&").replaceAll("&gt;",">").replaceAll("&lt;","<").replaceAll("&nbsp;"," ").replace(/\s+/g," ").trim();
 // Fixture paths predate grant/Council insertions, nested details and inline past roles.

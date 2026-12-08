@@ -1,7 +1,7 @@
 {
   "approvedMapSha256": "d7ee9e388e3a58aa747d088c00444f88e98b3c4876ef11cec1691f14a0a94c46",
   "files": {
-    "content/cv-current.json": "6fa957030744ec979ba669743637d1826e9db7533181553f78949a01201f4492",
+    "content/cv-current.json": "8b4f89dcde34fa4054f48930ada7c30ee46174bcbbdf0997dced5f78ac915c0e",
     "content/figure-originals.json": "ee7523261171eed132559fca7b655c8604be91a7d6f2f1bbf3a4055c64664b7c",
     "content/lab.json": "1d7aab42709802bb7b91a9e6d1739f6b334c45a719dc8d7ed4b35cde5c0ae6e5",
     "content/site.json": "07258b1462d9cad087715e4c9dc2f295bd6afad1eed50726c88df22766a26c10",
@@ -15,7 +15,7 @@
     "content/source/research-ai-for-systems.json": "dc2244e7ef28936b9874e23adb9b2247a29235a064aa7a69280e6522e5aa05c0",
     "content/source/research-physics-informed-ai.json": "ae5872dd0f05fedfa36b5f9e196180a78570b55931dde1f6068755e870fb06aa",
     "content/source/research.json": "5bc1a6b104d1ec5faf52be8e964b2ea8b862df3fb54bf9cee861db11fc10eab2",
-    "public/assets/documents/jaesung-lee-cv.pdf": "e81477423b15ae658c527f6a902b82416d473e93c67b84daaca3fc9f402e98b5",
+    "public/assets/documents/jaesung-lee-cv.pdf": "5c2803fc430766b227113e9c777a09d18dfc4a3d66514e2769557a905e07d608",
     "public/assets/documents/qsr-webinar-2026-10-21-flyer.pdf": "b30ddc0190cc127170419a2b429c2b447cdb522ad4312ae52b8b84d4e8d83ef0",
     "public/assets/fonts/DM-Sans-OFL.txt": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2",
     "public/assets/fonts/Newsreader-OFL.txt": "afdae9053282ba66bbacbc4cb20ad20b12ef46379ac587fd464fe3ff8ce1cd4a",

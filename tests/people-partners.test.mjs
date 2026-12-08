@@ -10,7 +10,8 @@ import { educationItemHtml } from "./contact-education-expectations.mjs";
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const site = JSON.parse(read('content/site.json'));
-const lab = JSON.parse(read('content/lab.json'));
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(JSON.parse(read('content/lab.json')));
 const img = imageRenderer(new URL('../public', import.meta.url).pathname);
 const render = (data = lab, metadata = site) => new Map(createPages(metadata, data, img).map((page) => [page.route, page.body]));
 const pages = render();

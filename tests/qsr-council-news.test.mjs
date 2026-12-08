@@ -13,7 +13,8 @@ import { newsPhotos, normalizeNewsPhotosForBaseline } from "./news-photo-expecta
 const root = path.resolve(import.meta.dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const labText = read("content/lab.json");
-const lab = JSON.parse(labText);
+import { beforeIjoc } from './ijoc-expectations.mjs';
+const lab = beforeIjoc(JSON.parse(labText));
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 // Derived with git show cc0dcde566793840b2fd4dd1ffe24205eaa0a9ad:content/lab.json.
 const baselineSha256 = "68890819fb07c90d170f4b8beb933d9157935f4fc914e1dba6276d386d0d272d";

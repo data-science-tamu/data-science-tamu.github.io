@@ -1,4 +1,5 @@
 import test from "node:test";
+import { priorRaw, priorHtml } from './ijoc-expectations.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -56,11 +57,11 @@ const freeze = (value) => {
 // Locked before implementation, including every existing content file and public asset.
 test("existing data and public files retain exact guards with approved partner data, People CSS and Montague nesting", () => {
   for (const [file, digest] of Object.entries(baseline.files))
-    assert.equal(hash(file === "content/lab.json" ? normalizeMontagueDetailsRaw(normalizePastRosterRaw(normalizeCourseDetailsRaw(read(file)))) : fs.readFileSync(path.join(root, file))), digest, file);
+    assert.equal(hash(file === "content/lab.json" ? normalizeMontagueDetailsRaw(normalizePastRosterRaw(normalizeCourseDetailsRaw(priorRaw(read(file))))) : fs.readFileSync(path.join(root, file))), digest, file);
 });
 test("historical body hashes allow only approved Home/People composition and exact Montague detail nesting", () => {
   const home = JSON.parse(read("tests/fixtures/home-preservation.json"));
-  assert.deepEqual(Object.fromEntries(originalPages.map((page) => [page.route, hash(normalizePastRosterHtml(normalizeContactEducationHtml(normalizeMontagueDetailsHtml(normalizeResearchFieldLists(normalizeCourseBulletsHtml(page.route === "/" ? normalizeHomeIconsHtml(page.body) : page.body, page.route))))))])),
+  assert.deepEqual(Object.fromEntries(originalPages.map((page) => [page.route, hash(normalizePastRosterHtml(normalizeContactEducationHtml(normalizeMontagueDetailsHtml(normalizeResearchFieldLists(normalizeCourseBulletsHtml(page.route === "/" ? normalizeHomeIconsHtml(priorHtml(page.body, page.route)) : priorHtml(page.body, page.route), page.route))))))])),
     { ...baseline.bodies, "/": home.homeBodySha256 });
 });
 test("maintained browse config preserves approved Topics/Problems exactly with only Methods removed", () => {
