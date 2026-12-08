@@ -9,14 +9,17 @@ const lab = JSON.parse(read('content/lab.json'));
 const site = JSON.parse(read('content/site.json'));
 const images = imageRenderer(new URL('../public', import.meta.url).pathname);
 
-test('funding entries lead with the owner role and sponsor; only an exact PI role emphasizes the full line', () => {
+test('every grant is a bold role-first top-level bullet with nested title and detail bullets', () => {
   const body = createPages(site, lab, images).find(p => p.route === '/cv/').body;
   const section = body.split('<h2>Research Funding</h2>')[1].split('</section>')[0];
-  const rows = [...section.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1]);
-  assert.equal(rows.length, lab.faculty.funding.items.length);
-  lab.faculty.funding.items.forEach((item, i) => {
+  const rows = lab.faculty.funding.items.map(item => {
     const lead = `${escape(item.role)}, ${escape(item.sponsor)} &middot; ${escape(item.period)} &middot; ${escape(item.amount)}`;
     const title = item.href ? `<a href="${escape(item.href)}">${escape(item.title)}</a>` : escape(item.title);
-    assert.equal(rows[i], `<h3 class="funding-lead">${item.role === 'PI' ? `<strong>${lead}</strong>` : lead}</h3><p>${title}</p>${item.details ? `<p>${escape(item.details)}</p>` : ''}`);
+    return `<li><h3 class="funding-lead">${lead}</h3><ul><li>${title}</li>${item.details ? `<li>${escape(item.details)}</li>` : ''}</ul></li>`;
   });
+  assert.ok(section.includes(`<ul class="funding-list">${rows.join('')}</ul>`));
+  const css = read('public/assets/site.css');
+  const leadStyle = css.match(/\.funding-list \.funding-lead\s*\{([^}]+)\}/)?.[1] || '';
+  assert.match(leadStyle, /font-weight:\s*700;/);
+  assert.match(leadStyle, /color:\s*#000;/);
 });

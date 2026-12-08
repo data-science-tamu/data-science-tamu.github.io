@@ -23,7 +23,7 @@ const awardItem = (award) =>
 function fundingItem(item) {
   const lead = `${e(item.role)}, ${e(item.sponsor)} &middot; ${e(item.period)} &middot; ${e(item.amount)}`;
   const title = item.href ? `<a href="${e(item.href)}">${e(item.title)}</a>` : e(item.title);
-  return `<li><h3 class="funding-lead">${item.role === "PI" ? `<strong>${lead}</strong>` : lead}</h3><p>${title}</p>${item.details ? `<p>${e(item.details)}</p>` : ""}</li>`;
+  return `<li><h3 class="funding-lead">${lead}</h3><ul><li>${title}</li>${item.details ? `<li>${e(item.details)}</li>` : ""}</ul></li>`;
 }
 const button = (href, label, secondary = false) =>
   `<a class="button${secondary ? " button-secondary" : ""}" href="${e(href)}">${e(label)} ${arrow}</a>`;
@@ -92,7 +92,7 @@ export function createPages(site, lab, img, originals = new Map()) {
   ${teaching()}
   ${awardsAndHonors(faculty.awards, true)}`;
   const cvDetails = () =>
-    `${faculty.funding && (faculty.funding.summary || faculty.funding.items?.length) ? `<section class="section split-section">${sectionHead("Research Funding")}<div>${faculty.funding.summary ? `<p>${e(faculty.funding.summary)}</p>` : ""}${faculty.funding.items?.length ? `<ul class="clean-list detail-list">${faculty.funding.items.map(fundingItem).join("")}</ul>` : ""}</div></section>` : ""}
+    `${faculty.funding && (faculty.funding.summary || faculty.funding.items?.length) ? `<section class="section split-section">${sectionHead("Research Funding")}<div>${faculty.funding.summary ? `<p>${e(faculty.funding.summary)}</p>` : ""}${faculty.funding.items?.length ? `<ul class="funding-list">${faculty.funding.items.map(fundingItem).join("")}</ul>` : ""}</div></section>` : ""}
   ${faculty.service?.length ? `<section class="section split-section">${sectionHead("Professional Service")}<div><ul>${faculty.service.map((item) => `<li>${e(item)}</li>`).join("")}</ul></div></section>` : ""}`;
   const latest = lab.news.slice(0, 3);
   const home = `<section class="home-hero"><div class="hero-copy"><h1>${e(site.title)}</h1><p class="affiliation">${e(site.institution)} <span aria-hidden="true">/</span> ${e(site.department)}</p><div class="hero-lead">${paragraphs([faculty.bio[1]])}</div><div class="hero-actions">${researchDisclosure(lab.research.areas, "home-research-directions", "/", true)}${button("/publication/", "Publications", true)}</div><a class="student-link" href="#prospective-students">Interested in a Ph.D. position? <span aria-hidden="true">&#8595;</span></a></div><figure class="faculty-portrait">${img(faculty.portrait, `Portrait of ${faculty.name}`, { eager: true })}<figcaption><h2>${e(faculty.name)}</h2><p>${e(site.facultyRole)}<br>${e(site.department)}</p>${facultyLinks(false)}</figcaption></figure></section>

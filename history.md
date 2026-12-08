@@ -1,5 +1,9 @@
 # Website History
 
+## Nested funding entries
+
+All seven grant leads are bold black bullets, and each title and collaborator note is a separate nested bullet. Verified all 523 tests and the rendered list at 390px and 1440px; grant data and the downloadable CV are unchanged.
+
 ## Role-first research funding
 
 The HTML CV now leads each grant with the faculty role, sponsor, period and amount in black body-size type, with the full line bold for PI grants only. The title and any linked title follow on the next line. Verified all seven records in mobile and desktop Firefox, preserving the PDF and the rest of the CV page.
