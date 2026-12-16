@@ -25,7 +25,12 @@ test("TPT is the exact first funding record and only the approved lab fields dif
   assert.equal(lab.faculty.funding.summary, fundingSummary);
   assert.deepEqual(lab.faculty.partners.groups[1].items, tptPartners);
   assert.equal(read("content/lab.json"), json(lab));
-  assert.equal(hash(json(beforeTpt(lab))), previousLabHash);
+  const historical = beforeTpt(lab);
+  const crider = historical.projects.find((project) => project.id === "crider-seamer");
+  assert.equal(Object.hasOwn(crider, "imageCreditUrl"), false);
+  // Restore the deleted credit only on the copy used for the 07e063e fingerprint.
+  crider.imageCreditUrl = "https://github.com/data-science-tamu/data-science-tamu.github.io/blob/main/docs/source-provenance.md#crider-can-seamer";
+  assert.equal(hash(json(historical)), previousLabHash);
   assert.deepEqual(lab, before, "Historical restoration preserves maintained input");
 });
 

@@ -2,7 +2,7 @@
 
 TPT Collaborative Seed Grant implementation and verification are recorded in history.md.
 
-Crider project, title and figure credit verification are recorded in history.md.
+Crider title, figure and caption verification are recorded in history.md.
 
 The HTML CV funding hierarchy is verified; see history.md.
 

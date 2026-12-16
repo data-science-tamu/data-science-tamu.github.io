@@ -1,5 +1,7 @@
 # Academic Website Release Tasks
 
+- [x] Check that the only public change is removal of the Crider credit anchor on four routes.
+
 - [x] Verify the TPT award, totals, sponsor, healthcare link and matching web and PDF CVs in desktop and mobile builds.
 
 - [x] Verify the revised Crider title, direct transition to Goal, figure credit link and unchanged PNG on all four research routes.

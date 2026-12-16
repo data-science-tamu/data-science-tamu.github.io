@@ -1,5 +1,9 @@
 # Website History
 
+## Crider caption correction
+
+Removed the unrequested Image credit link without a replacement. Comparison of all 80 build files confirmed that only this link changed on the four research pages. The caption retains the full-size figure link, tested in Chromium and Firefox with and without JavaScript. The PNG and its metadata are unchanged.
+
 ## TPT Collaborative Seed Grant | 2026-12-16
 
 Added the gait-based dementia risk assessment award to Research Funding and Healthcare & Biomechanics, listed Texas A&M University Division of Research in Funding Partners and synchronized the downloadable CV. The $50,000 is the project total. The eight project totals sum to $3,127,219; federal figures are unchanged. See [validation evidence](docs/validation.md).

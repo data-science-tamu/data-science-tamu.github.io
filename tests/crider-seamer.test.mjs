@@ -6,7 +6,6 @@ import { createHash } from "node:crypto";
 import { dimensions, escape, imageRenderer } from "../src/helpers.mjs";
 import { createPages, layout } from "../src/templates.mjs";
 import { createResearchBrowsePages, resolveResearchIndex } from "../src/research-index.mjs";
-import { researchRenderers } from "../src/research-projects.mjs";
 import { beforeCrider, beforeCriderIndex, beforeCriderRaw, beforeCriderHtml, criderArticle, criderProject, criderRoutes } from "./crider-seamer-expectations.mjs";
 import { beforeTpt } from "./tpt-funding-expectations.mjs";
 
@@ -49,11 +48,11 @@ test("the reviewed public Crider PNG retains its exact bytes, format and native 
   assert.deepEqual(dimensions(file), { width: 2560, height: 1504 });
 });
 
-test("the image credit anchor retains the Crider section and required source attribution", () => {
+test("the Crider provenance section retains required source attribution", () => {
   const sections = read("docs/source-provenance.md").split(/^## /m).filter((section) => section.startsWith("Crider can seamer\n"));
   assert.equal(sections.length, 1, "The public Crider attribution section must remain unique");
   const [heading, ...lines] = sections[0].split("\n");
-  assert.equal(new URL(criderProject.imageCreditUrl).hash, "#" + heading.toLowerCase().replaceAll(" ", "-"));
+  assert.equal(heading, "Crider can seamer");
   const section = lines.join("\n");
   for (const required of [
     "[local PNG](../public/assets/images/crider-seamer.png)",
@@ -64,7 +63,7 @@ test("the image credit anchor retains the Crider section and required source att
   ]) assert.ok(section.includes(required), "Crider attribution must retain " + required);
 });
 
-test("the four authorized pages go straight from the revised heading to fields with caption-only credit and native figure viewer", () => {
+test("the four authorized pages retain the exact heading, fields and sole full-size caption link without extra links", () => {
   const all = pages(), expected = criderArticle();
   assert.deepEqual(all.filter(block).map((page) => page.route), criderRoutes);
   for (const page of all.filter(block)) {
@@ -73,39 +72,22 @@ test("the four authorized pages go straight from the revised heading to fields w
     assert.equal(page.body.split(expected).length - 1, 1, page.route + ": no duplicate project");
     const fields = criderProject.paragraphs.map((item) => '<li><strong>' + item.label + '</strong>' + item.html.slice(item.label.length) + '</li>').join("");
     assert.ok(article.includes('<h3>' + escape(criderProject.title) + '</h3><ul class="project-fields">' + fields + '</ul>'));
-    const credit = '<a href="' + escape(criderProject.imageCreditUrl) + '">Image credit</a>';
     const caption = article.match(/<figcaption>([\s\S]*?)<\/figcaption>/)[1];
-    assert.equal(caption, escape(criderProject.title) + ' <a href="' + criderProject.image + '" data-figure-open data-figure-title="' + escape(criderProject.title) + '">View full-size figure <span aria-hidden="true">&#8599;</span></a> ' + credit);
-    assert.equal(page.body.split(credit).length - 1, 1, page.route + ": credit only in the figure caption");
-    assert.deepEqual([...article.matchAll(/href="(https:[^"]+)"/g)].map((match) => match[1]), [
-      criderProject.imageCreditUrl,
-    ]);
+    assert.equal(caption, escape(criderProject.title) + ' <a href="' + criderProject.image + '" data-figure-open data-figure-title="' + escape(criderProject.title) + '">View full-size figure <span aria-hidden="true">&#8599;</span></a>');
+    assert.deepEqual([...article.matchAll(/\bhref="([^"]+)"/g)].map((match) => match[1]), [criderProject.image, criderProject.image]);
     assert.deepEqual([...article.matchAll(/<a href="([^"]+)"[^>]*data-figure-open/g)].map((match) => match[1]), [criderProject.image, criderProject.image]);
     assert.equal(article.split('data-figure-title="' + escape(criderProject.title) + '"').length - 1, 2);
     assert.ok(article.includes('aria-label="' + escape('View full-size figure: ' + criderProject.title) + '"'));
     assert.ok(article.includes('alt="' + escape(criderProject.alt) + '" width="2560" height="1504"'));
     assert.doesNotMatch(article, /<details|\shidden\b|aria-hidden="true"(?!>\&\#8599;)|project-publications|href="\/publication\//);
     const html = layout(site, page, lab.faculty.name, lab.research.areas, resolveResearchIndex(index, lab));
+    assert.doesNotMatch(html, /Image credit|https:\/\/github\.com\/data-science-tamu\/data-science-tamu\.github\.io\/blob\/main\/docs\/source-provenance\.md#crider-can-seamer/);
     assert.doesNotMatch(html, /Anticipating Can Seamer Stoppages|Representative photo:|Maxzimum101|CC BY-SA|creativecommons\.org|commons\.wikimedia\.org\/wiki\/File:Automatic_Can_Seamer/);
     assert.equal((html.match(/<dialog\b[^>]*id="figure-viewer"/g) || []).length, 1);
   }
 });
 
-test("image credit is an escaped optional project URL, independent of project ID and viewer links", () => {
-  const { project } = researchRenderers(img, new Map(), new Map());
-  const data = { ...structuredClone(criderProject), id: "generic-credit-fixture", title: 'Figure "title" & caption', imageCreditUrl: 'https://example.test/credit?image="figure"&owner=<source>\'detail#credit' };
-  const before = structuredClone(data), { imageCreditUrl, ...withoutCredit } = data;
-  const credit = '<a href="' + escape(imageCreditUrl) + '">Image credit</a>';
-  const plain = project(withoutCredit), credited = project(data);
-  assert.equal(credited, plain.replace('</figcaption>', ' ' + credit + '</figcaption>'));
-  assert.doesNotMatch(plain, /Image credit/);
-  assert.ok(credited.includes('aria-label="' + escape('View full-size figure: ' + data.title) + '"'));
-  for (const absent of [undefined, null, ""])
-    assert.equal(project({ ...withoutCredit, imageCreditUrl: absent }), plain);
-  assert.deepEqual(data, before);
-});
-
-test("reversing exactly the title, removed prefix and optional credit restores the previous Crider data and HTML", () => {
+test("reversing exactly the title and removed prefix restores the previous Crider data and HTML", () => {
   const before = structuredClone(lab), data = structuredClone(lab);
   const oldTitle = "Anticipating Can Seamer Stoppages (Crider Foods)";
   const prefix = {
@@ -117,10 +99,9 @@ test("reversing exactly the title, removed prefix and optional credit restores t
   assert.equal(hash(JSON.stringify(beforeTpt(data), null, 2) + "\n"), "a624a1b5fa4fb506bed838e60503af20d5b75bf44d0d3e2d951d603b557c8428");
   const current = pages(), historical = pages(data);
   assert.deepEqual(current.filter((page, i) => page.body !== historical[i].body).map((page) => page.route), criderRoutes);
-  const credit = ' <a href="' + escape(criderProject.imageCreditUrl) + '">Image credit</a>';
   for (const [i, page] of current.entries()) {
     const article = block(page);
-    const restored = article ? page.body.replace(article, article.replace(credit, "").replace('</h3>', '</h3><p class="small">' + prefix.html + '</p>')).replaceAll(escape(criderProject.title), escape(oldTitle)) : page.body;
+    const restored = article ? page.body.replace(article, article.replace('</h3>', '</h3><p class="small">' + prefix.html + '</p>')).replaceAll(escape(criderProject.title), escape(oldTitle)) : page.body;
     assert.equal(restored, historical[i].body, page.route);
   }
   assert.deepEqual(lab, before);
@@ -158,8 +139,6 @@ test("historical restoration rejects missing, altered, duplicated, reordered or 
     (data) => { data.projects.at(-1).title += " Changed"; },
     (data) => { data.projects.at(-1).paragraphs[0].text += " Changed"; },
     (data) => { data.projects.at(-1).prefix = { text: "Unexpected credit", html: "Unexpected credit" }; },
-    (data) => { delete data.projects.at(-1).imageCreditUrl; },
-    (data) => { data.projects.at(-1).imageCreditUrl += "-changed"; },
     (data) => data.projects.at(-1).paragraphs.push({ kind: "citation", recordId: "J12" }),
     (data) => data.research.areas[1].projects.push(criderProject.id),
     (data) => data.research.areas[0].projects.unshift(data.research.areas[0].projects.pop()),
@@ -189,6 +168,6 @@ test("historical restoration cannot hide unrelated content edits or altered Crid
   assert.notEqual(hash(JSON.stringify(beforeCriderIndex(config), null, 2) + "\n"), previousIndexHash);
   const page = pages().find((item) => item.route === "/research/");
   assert.throws(() => beforeCriderHtml(page.body.replace("Give operators early warning", "Changed goal"), page.route), /Exact approved Crider addition/);
-  assert.throws(() => beforeCriderHtml(page.body.replace(escape(criderProject.imageCreditUrl), "https://example.test/unapproved-credit"), page.route), /Exact approved Crider addition/);
+  assert.throws(() => beforeCriderHtml(page.body.replace("Give operators early warning", '<a href="/unapproved/">Give operators early warning</a>'), page.route), /Exact approved Crider addition/);
   assert.throws(() => beforeCriderHtml(page.body + criderArticle(), page.route), /Exact approved Crider addition/);
 });
