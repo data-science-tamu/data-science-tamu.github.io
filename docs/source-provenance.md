@@ -1,5 +1,11 @@
 # Source Provenance
 
+## Crider can seamer
+
+The owner approved the reviewed `Crider-Seamer-Reviewed.png` for publication. The [local PNG](../public/assets/images/crider-seamer.png) retains the original bytes and metadata. The vibration traces and spectra are synthetic, and the probabilities illustrate current machine states. Early warning is a goal, not a measured lead time.
+
+The representative equipment photo is [Automatic Can Seamer](https://commons.wikimedia.org/wiki/File:Automatic_Can_Seamer.jpg) by Maxzimum101. The photo and its resized crop are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is not a photograph of the Crider installation.
+
 ## Capture and Scope
 
 The canonical migration manifest is `content/source/manifest.json`, captured **2026-10-11T15:39:11.724Z** (October 11, 2026 UTC). The source is the public Google Sites website at `https://sites.google.com/view/jaesunglee`.

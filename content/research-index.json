@@ -12,7 +12,8 @@
           "projects": [
             "preventive-maintenance",
             "failure-prognostics",
-            "fault-diagnosis"
+            "fault-diagnosis",
+            "crider-seamer"
           ],
           "publications": [
             "J12",
@@ -152,7 +153,8 @@
           "label": "Prognostics",
           "summary": "Predicting failure time, failure mode and downtime from sensor observations.",
           "projects": [
-            "failure-prognostics"
+            "failure-prognostics",
+            "crider-seamer"
           ],
           "publications": [
             "J12",
