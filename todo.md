@@ -1,5 +1,7 @@
 # Academic Website Release Tasks
 
+- [x] Verify the revised Crider title, direct transition to Goal, figure credit link and unchanged PNG on all four research routes.
+
 - [x] Verify the Crider PNG, attribution, project links, unchanged surrounding content and desktop/mobile viewer.
 
 - [x] Verify all funding markers, role emphasis, title links and mobile nesting.
