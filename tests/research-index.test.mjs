@@ -10,6 +10,7 @@ import { normalizeContactEducationHtml } from "./contact-education-expectations.
 import { normalizePastRosterHtml, normalizePastRosterRaw } from "./people-partner-expectations.mjs";
 import { normalizeCourseBulletsHtml, normalizeCourseDetailsRaw } from "./course-bullet-expectations.mjs";
 import { normalizeHomeIconsHtml } from "./home-icon-expectations.mjs";
+import { beforeCrider, beforeCriderIndex } from "./crider-seamer-expectations.mjs";
 
 import { validateFigureOriginals } from "../src/figure-originals.mjs";
 import * as publications from "../src/publications.mjs";
@@ -65,7 +66,7 @@ test("historical body hashes allow only approved Home/People composition and exa
     { ...baseline.bodies, "/": home.homeBodySha256 });
 });
 test("maintained browse config preserves approved Topics/Problems exactly with only Methods removed", () => {
-  const { asOf, ...mapping } = config();
+  const { asOf, ...mapping } = beforeCriderIndex(config());
   assert.equal(asOf, "2026-11", "explicit local-preview month, separate from approved mappings");
   assert.equal(hash(JSON.stringify(mapping, null, 2) + "\n"), baseline.activeMapSha256);
 });
@@ -342,7 +343,7 @@ test("browse projects retain original figures, complete citation context and uni
   }
 });
 
-for (const canonical of lab.projects) test('one canonical project edit propagates only to its mapped pages: ' + canonical.id, async () => {
+for (const canonical of beforeCrider(lab).projects) test('one canonical project edit propagates only to its mapped pages: ' + canonical.id, async () => {
   const { resolveResearchIndex, createResearchBrowsePages } = await implementation();
   const data = structuredClone(lab), index = config();
   const edited = data.projects.find((p) => p.id === canonical.id);

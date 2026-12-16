@@ -1,5 +1,7 @@
 # Website Plan
 
+Crider figure and project verification are recorded in history.md.
+
 The HTML CV funding hierarchy is verified; see history.md.
 
 The 2026 IJOC award and certificate are verified; see history.md.

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import { beforeCrider, beforeCriderHtml } from './crider-seamer-expectations.mjs';
 
 export const roster = 'https://pubsonline.informs.org/page/ijoc/merit-reviewer';
 export const pdf = '/assets/documents/ijoc-meritorious-reviewer-2026.pdf';
@@ -18,7 +19,7 @@ export const news = {
 
 // Historical release tests use their original ordering only after validating both new records.
 export function beforeIjoc(data) {
-  const prior = structuredClone(data);
+  const prior = beforeCrider(data);
   assert.deepEqual(prior.faculty.awards.shift(), award);
   assert.deepEqual(prior.news.shift(), news);
   assert.ok(!prior.faculty.awards.some(a => a.html.includes(roster)));
@@ -33,6 +34,7 @@ export function priorRaw(raw) {
 
 // Undo only this release's exact rendered fragments for older layout snapshots.
 export function priorHtml(html, route) {
+  html = beforeCriderHtml(html, route);
   if (!['/', '/cv/', '/news/'].includes(route)) return html;
   if (route !== '/news/') {
     const row = `<li>${award.html}</li>`;

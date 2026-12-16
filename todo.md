@@ -1,5 +1,7 @@
 # Academic Website Release Tasks
 
+- [x] Verify the Crider PNG, attribution, project links, unchanged surrounding content and desktop/mobile viewer.
+
 - [x] Verify all funding markers, role emphasis, title links and mobile nesting.
 
 - [x] Verify funding header order, PI-only emphasis, black body-size text, existing links and mobile wrapping.

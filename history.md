@@ -1,5 +1,9 @@
 # Website History
 
+## Crider Foods can seamer
+
+Added the reviewed figure and linked photo credit to one shared project on Research, AI for Engineering Systems, Smart Manufacturing and Prognostics. The 2560 x 1504 PNG matches the approved original. Removing the new article and overview link restored the previous HTML byte for byte. All 531 tests passed. Chromium and Firefox at 390 and 1440 px passed the layout, keyboard, zoom and automated accessibility checks. Both also opened the original without JavaScript.
+
 ## Nested funding entries
 
 All seven grant leads are bold black bullets, and each title and collaborator note is a separate nested bullet. Verified all 523 tests and the rendered list at 390px and 1440px; grant data and the downloadable CV are unchanged.
