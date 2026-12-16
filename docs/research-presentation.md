@@ -132,6 +132,8 @@ The owner-approved [top-menu navigation](research-menu-preview.md) adds an expli
 
 ### Shared Project And Publication Presentation
 
+When a project supplies an image credit URL, the shared figure caption links to the attribution after the full-size link. The credit is a normal link, not a viewer control or an introductory paragraph. The [Crider photo record](source-provenance.md#crider-can-seamer) lists the photographer, source, edits and license.
+
 The navigation uses one `content/lab.json` project record per ID. `src/research-projects.mjs` extracts the existing scientific figure and complete project markup into `researchRenderers`; Overview, directions and the configured browse pages call that same code. Original-size image/viewer links, paragraph structure, collaborators and citation notes are not re-authored by destination. `src/publications.mjs:publicationDetails` similarly supplies canonical author/metadata/note markup to the publication listing and browse sections. Project images are not inferred to belong to individual publications or grants.
 
 Header navigation lists Overview and the three existing directions vertically, followed by Topics and Problems. Methods is excluded only from this navigation/index; existing project Methodologies paragraphs remain intact. Original source/assets remain protected by existing hashes. Body-preservation checks permit only the explicitly approved label-list wrapper transformation; other markup and content stay protected. The navigation contract and author-confirmed categorization are in [research-menu-preview](research-menu-preview.md).

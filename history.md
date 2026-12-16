@@ -1,5 +1,9 @@
 # Website History
 
+## Crider project title and attribution
+
+Renamed the project to Operational Failure Prediction in Smart Manufacturing Using Vibration Data (Crider Foods). Goal and Method follow the heading directly. The figure caption links to the existing photo credit. Comparison against the previous build showed changes only to the title and credit on the four research pages. The original PNG is unchanged. Chromium and Firefox checks covered title wrapping, keyboard controls, zoom and the original image link without JavaScript.
+
 ## Crider Foods can seamer
 
 Added the reviewed figure and linked photo credit to one shared project on Research, AI for Engineering Systems, Smart Manufacturing and Prognostics. The 2560 x 1504 PNG matches the approved original. Removing the new article and overview link restored the previous HTML byte for byte. All 531 tests passed. Chromium and Firefox at 390 and 1440 px passed the layout, keyboard, zoom and automated accessibility checks. Both also opened the original without JavaScript.

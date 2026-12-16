@@ -4,11 +4,7 @@ import { researchRenderers } from "../src/research-projects.mjs";
 
 export const criderProject = {
   id: "crider-seamer",
-  title: "Anticipating Can Seamer Stoppages (Crider Foods)",
-  prefix: {
-    text: "Representative photo: Automatic Can Seamer by Maxzimum101 (cropped and resized), CC BY-SA 4.0.",
-    html: 'Representative photo: <a href="https://commons.wikimedia.org/wiki/File:Automatic_Can_Seamer.jpg">Automatic Can Seamer</a> by Maxzimum101 (cropped and resized), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
-  },
+  title: "Operational Failure Prediction in Smart Manufacturing Using Vibration Data (Crider Foods)",
   paragraphs: [
     {
       text: "Goal: Give operators early warning of unexpected can seamer stoppages.",
@@ -23,6 +19,7 @@ export const criderProject = {
   ],
   image: "/assets/images/crider-seamer.png",
   alt: "Can seamer monitoring workflow with vibration spectrograms, CNN features and Transformer probabilities for Running, Starved and Down.",
+  imageCreditUrl: "https://github.com/data-science-tamu/data-science-tamu.github.io/blob/main/docs/source-provenance.md#crider-can-seamer",
 };
 export const criderRoutes = [
   "/research/",
