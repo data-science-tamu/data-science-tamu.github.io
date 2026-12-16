@@ -69,7 +69,7 @@
         {
           "slug": "healthcare-biomechanics",
           "label": "Healthcare & Biomechanics",
-          "summary": "Bone-property inference and research supporting personalized fracture assessment, implant evaluation and surgical planning.",
+          "summary": "Bone-property inference and research supporting personalized fracture assessment, implant evaluation, surgical planning and gait-based dementia risk assessment.",
           "projects": [
             "bone-elastic-properties"
           ],
@@ -80,6 +80,7 @@
             "W2"
           ],
           "funding": [
+            "Toward Early Dementia Risk Assessment Through Probabilistic Modeling of Gait Characteristics from Minimal Wearable Sensors",
             "R01, SCH: Digital Twin Systems for Personalized Prediction of Osteoporotic Spine Fractures Using Physics-Informed Machine Learning",
             "Trustworthy Digital Twins for Patient-Specific Evaluation of Implant Systems",
             "R21, Toward Personalized Dental Surgery Planning: Dental Bone Stiffness Discovery and Strain Prediction Using Physics-Informed Machine Learning",

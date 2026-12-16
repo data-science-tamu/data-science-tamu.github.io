@@ -233,7 +233,9 @@ test("digital-twin foundational work and future implant award retain explicit li
   const pages = createResearchBrowsePages(resolveResearchIndex(config(), lab), lab, img, originals);
   const digital = pages.find((p) => p.route === "/research/browse/topics/digital-twins/").body;
   assert.match(digital, /related foundational work, not a claim of a completed digital twin/);
-  for (const page of pages.filter((p) => p.body.includes(escape(lab.faculty.funding.items[1].title)))) {
+  const implant = lab.faculty.funding.items.find((item) => item.title === "Trustworthy Digital Twins for Patient-Specific Evaluation of Implant Systems");
+  assert.ok(implant);
+  for (const page of pages.filter((p) => p.body.includes(escape(implant.title)))) {
     assert.match(section(page.body, "Funded Research"), /Starts June 2027[^<]*scheduled start/i);
     assert.ok(section(page.body, "Funded Research").includes(escape("06/2027\u201305/2030")));
   }

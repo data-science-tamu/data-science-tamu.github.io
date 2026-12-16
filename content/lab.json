@@ -172,6 +172,7 @@
             "Lightweight Innovations for Tomorrow (LIFT)",
             "U.S. Department of War/Defense",
             "Texas A&M Institute of Data Science (TAMIDS)",
+            "Texas A&M University Division of Research",
             "Crider Foods"
           ]
         }
@@ -195,8 +196,16 @@
       }
     ],
     "funding": {
-      "summary": "Awarded research funding: $3.08 million in total project funding ($2.96 million federal); $1.94 million in federal PI funding.",
+      "summary": "Awarded research funding: $3.13 million in total project funding ($2.96 million federal); $1.94 million in federal PI funding.",
       "items": [
+        {
+          "role": "Co-PI",
+          "sponsor": "Texas A&M University Division of Research",
+          "title": "Toward Early Dementia Risk Assessment Through Probabilistic Modeling of Gait Characteristics from Minimal Wearable Sensors",
+          "period": "03/2027–02/2028",
+          "amount": "Project total: $50,000",
+          "details": "Targeted Proposal Teams (TPT) Collaborative Seed Grants. PI: Jangho Park. Other Co-PIs: Jeong Ho Kim and Marcia G. Ory. My role: Lead statistical modeling and validation."
+        },
         {
           "role": "PI",
           "sponsor": "National Institutes of Health (NIH)/NIAMS",

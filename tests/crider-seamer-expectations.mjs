@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { escape, imageRenderer } from "../src/helpers.mjs";
 import { researchRenderers } from "../src/research-projects.mjs";
+import { beforeTpt, beforeTptIndex, beforeTptHtml } from "./tpt-funding-expectations.mjs";
 
 export const criderProject = {
   id: "crider-seamer",
@@ -32,7 +33,7 @@ const count = (values, id) => values.filter((value) => value === id).length;
 
 // Validate the complete addition before reversing only its appended records.
 export function beforeCrider(lab) {
-  const data = structuredClone(lab), id = criderProject.id;
+  const data = beforeTpt(lab), id = criderProject.id;
   assert.equal(data.projects.filter((project) => project.id === id).length, 1, message);
   assert.deepEqual(data.projects.at(-1), criderProject, message);
   assert.deepEqual(data.research.areas.filter((area) => area.projects.includes(id)).map((area) => area.slug), ["ai-for-systems"], message);
@@ -43,7 +44,7 @@ export function beforeCrider(lab) {
   return data;
 }
 export function beforeCriderIndex(index) {
-  const data = structuredClone(index), id = criderProject.id;
+  const data = beforeTptIndex(index), id = criderProject.id;
   const mapped = data.groups.flatMap((group) => group.items.filter((item) => item.projects.includes(id)).map((item) => ({ group: group.id, item })));
   assert.deepEqual(mapped.map(({ group, item }) => group + "/" + item.slug), ["topics/smart-manufacturing", "problems/prognostics"], message);
   for (const { item } of mapped) {
@@ -63,6 +64,7 @@ export const criderArticle = () => researchRenderers(
 
 // Historical HTML hashes retain every byte except these exact new fragments.
 export function beforeCriderHtml(html, route) {
+  html = beforeTptHtml(html, route);
   if (!criderRoutes.includes(route)) return html;
   const article = criderArticle();
   assert.equal(html.split(article).length - 1, 1, message + ": rendered article");

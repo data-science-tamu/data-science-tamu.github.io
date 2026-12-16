@@ -1,5 +1,7 @@
 # Codebase Guide
 
+For a new award, match its exact title in the relevant `funding` array in [the research index](../content/research-index.json) to the record in [lab content](../content/lab.json). The Healthcare & Biomechanics page uses this reference for the TPT award. The home partner list is separate. Count each project total once, not the additional shares in amount labels. See [source provenance](../docs/source-provenance.md) and the [CV manifest](../content/cv-current.json).
+
 The HTML CV's `fundingItem` renderer in [`src/templates.mjs`](../src/templates.mjs) reads the faculty role from [`content/lab.json`](../content/lab.json), not the collaborator notes. Each grant is a top-level bullet with a bold black role-first heading at body size. Its title and optional collaborator notes are distinct nested bullets. Funding-specific styles live in [`public/assets/site.css`](../public/assets/site.css).
 
 The 2026 IJOC recognition uses the shared faculty awards list and the News image array in `content/lab.json`. Its certificate PDF and rendered PNG live in `public/assets/documents/` and `public/assets/images/`, respectively; `tests/ijoc-expectations.mjs` isolates those additions for historical snapshot checks.
