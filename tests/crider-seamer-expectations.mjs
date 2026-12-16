@@ -20,7 +20,6 @@ export const criderProject = {
   ],
   image: "/assets/images/crider-seamer.png",
   alt: "Can seamer monitoring workflow with vibration spectrograms, CNN features and Transformer probabilities for Running, Starved and Down.",
-  imageCreditUrl: "https://github.com/data-science-tamu/data-science-tamu.github.io/blob/main/docs/source-provenance.md#crider-can-seamer",
 };
 export const criderRoutes = [
   "/research/",
