@@ -1,5 +1,11 @@
 # Validation Evidence
 
+## TPT Collaborative Seed Grant | 2026-12-16
+
+All 541 tests passed, including source coverage, link checks and byte-identical rebuilds. Compared with `07e063e`, only Home, CV, the Healthcare & Biomechanics topic and the downloadable CV changed. The other 76 files matched byte for byte. Tests reverse only verified TPT additions, including the two topic description metadata fields, before comparing earlier snapshots.
+
+Local Chromium and Firefox checks at 390 and 1440 pixels verified all eight grants, sponsor placement, keyboard navigation from the topic to the CV and the downloaded PDF. No horizontal overflow, console errors or axe WCAG 2.0/2.1 A/AA violations were detected. The approved 10-page PDF has the new award on page 3 and retains all 28 URI links.
+
 ## Scope
 
 The website is generated from maintained local content and assets. Original Google Sites captures are immutable migration evidence, not runtime dependencies. The local implementation model was gpt-6.1-sol with reasoning max; the parent owns independent reviews, targeted corrections and release verification.

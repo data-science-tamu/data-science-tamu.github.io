@@ -1,5 +1,6 @@
 import test from "node:test";
 import { beforeIjoc, priorHtml } from './ijoc-expectations.mjs';
+import { beforeTptHtml } from "./tpt-funding-expectations.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -233,7 +234,7 @@ test("repeated build is byte-identical", () => {
 });
 
 test("every substantive source paragraph is retained on its owning page", () => {
-  assertSourceCoverage(beforeIjoc(JSON.parse(read("content/lab.json"))), htmlAt);
+  assertSourceCoverage(beforeIjoc(JSON.parse(read("content/lab.json"))), route => beforeTptHtml(htmlAt(route), route));
 });
 
 test("home title and faculty footer come from maintained content", async () => {

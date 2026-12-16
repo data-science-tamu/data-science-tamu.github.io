@@ -1,5 +1,9 @@
 # Website History
 
+## TPT Collaborative Seed Grant | 2026-12-16
+
+Added the gait-based dementia risk assessment award to Research Funding and Healthcare & Biomechanics, listed Texas A&M University Division of Research in Funding Partners and synchronized the downloadable CV. The $50,000 is the project total. The eight project totals sum to $3,127,219; federal figures are unchanged. See [validation evidence](docs/validation.md).
+
 ## Crider project title and attribution
 
 Renamed the project to Operational Failure Prediction in Smart Manufacturing Using Vibration Data (Crider Foods). Goal and Method follow the heading directly. The figure caption links to the existing photo credit. Comparison against the previous build showed changes only to the title and credit on the four research pages. The original PNG is unchanged. Chromium and Firefox checks covered title wrapping, keyboard controls, zoom and the original image link without JavaScript.

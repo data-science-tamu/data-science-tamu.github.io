@@ -1,5 +1,11 @@
 # Source Provenance
 
+## TPT Collaborative Seed Grant | 2026-12-16
+
+The owner confirmed publication of the Texas A&M University Division of Research award. The December 14, 2026 notice establishes a March 2027 through February 2028 project period and a $50,000 project total. The proposal identifies Jangho Park as PI and Jaesung Lee, Jeong Ho Kim and Marcia G. Ory as Co-PIs. Lee leads statistical modeling and validation. No individual allocation is stated. This internal award brings the eight project totals to $3,127,219 without changing the federal or federal PI figures. Source documents remain private.
+
+The [current CV](../content/cv-current.json) records the verified 10-page December 16 rebuild. The award appears on page 3. All 28 link destinations are unchanged.
+
 ## Crider can seamer
 
 The owner approved the reviewed `Crider-Seamer-Reviewed.png` for publication. The [local PNG](../public/assets/images/crider-seamer.png) retains the original bytes and metadata. The vibration traces and spectra are synthetic, and the probabilities illustrate current machine states. Early warning is a goal, not a measured lead time.

@@ -8,6 +8,7 @@ import { createPages, layout } from "../src/templates.mjs";
 import { createResearchBrowsePages, resolveResearchIndex } from "../src/research-index.mjs";
 import { researchRenderers } from "../src/research-projects.mjs";
 import { beforeCrider, beforeCriderIndex, beforeCriderRaw, beforeCriderHtml, criderArticle, criderProject, criderRoutes } from "./crider-seamer-expectations.mjs";
+import { beforeTpt } from "./tpt-funding-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -113,7 +114,7 @@ test("reversing exactly the title, removed prefix and optional credit restores t
   };
   const { id, paragraphs, image, alt } = data.projects.at(-1);
   data.projects[data.projects.length - 1] = { id, title: oldTitle, prefix, paragraphs, image, alt };
-  assert.equal(hash(JSON.stringify(data, null, 2) + "\n"), "a624a1b5fa4fb506bed838e60503af20d5b75bf44d0d3e2d951d603b557c8428");
+  assert.equal(hash(JSON.stringify(beforeTpt(data), null, 2) + "\n"), "a624a1b5fa4fb506bed838e60503af20d5b75bf44d0d3e2d951d603b557c8428");
   const current = pages(), historical = pages(data);
   assert.deepEqual(current.filter((page, i) => page.body !== historical[i].body).map((page) => page.route), criderRoutes);
   const credit = ' <a href="' + escape(criderProject.imageCreditUrl) + '">Image credit</a>';
