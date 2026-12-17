@@ -1,5 +1,7 @@
 # Website Plan
 
+Crider overview verification is recorded in history.md.
+
 TPT Collaborative Seed Grant implementation and verification are recorded in history.md.
 
 Crider title, figure and caption verification are recorded in history.md.

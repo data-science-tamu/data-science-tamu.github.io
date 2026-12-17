@@ -6,6 +6,7 @@ import { createPages } from "../src/templates.mjs";
 import { createResearchBrowsePages, resolveResearchIndex } from "../src/research-index.mjs";
 import { escape, imageRenderer } from "../src/helpers.mjs";
 import { beforeTpt, beforeTptIndex, beforeTptHtml, tptAward, tptFundingRow, tptPartners, fundingSummary, healthcareSummary } from "./tpt-funding-expectations.mjs";
+import { beforeCriderOverview, beforeCriderOverviewHtml } from "./crider-seamer-expectations.mjs";
 
 const read = (file) => fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const lab = JSON.parse(read("content/lab.json")), index = JSON.parse(read("content/research-index.json"));
@@ -18,6 +19,14 @@ const pages = (data = lab, config = index) => [
   ...createPages(site, data, img),
   ...createResearchBrowsePages(resolveResearchIndex(config, data), data, img),
 ];
+const before07e063e = (data) => {
+  const historical = beforeTpt(beforeCriderOverview(data));
+  const crider = historical.projects.find((project) => project.id === "crider-seamer");
+  assert.equal(Object.hasOwn(crider, "imageCreditUrl"), false);
+  // Restore the deleted credit only on the copy used for the 07e063e fingerprint.
+  crider.imageCreditUrl = "https://github.com/data-science-tamu/data-science-tamu.github.io/blob/main/docs/source-provenance.md#crider-can-seamer";
+  return historical;
+};
 
 test("TPT is the exact first funding record and only the approved lab fields differ from 07e063e", () => {
   const before = structuredClone(lab);
@@ -25,12 +34,7 @@ test("TPT is the exact first funding record and only the approved lab fields dif
   assert.equal(lab.faculty.funding.summary, fundingSummary);
   assert.deepEqual(lab.faculty.partners.groups[1].items, tptPartners);
   assert.equal(read("content/lab.json"), json(lab));
-  const historical = beforeTpt(lab);
-  const crider = historical.projects.find((project) => project.id === "crider-seamer");
-  assert.equal(Object.hasOwn(crider, "imageCreditUrl"), false);
-  // Restore the deleted credit only on the copy used for the 07e063e fingerprint.
-  crider.imageCreditUrl = "https://github.com/data-science-tamu/data-science-tamu.github.io/blob/main/docs/source-provenance.md#crider-can-seamer";
-  assert.equal(hash(json(historical)), previousLabHash);
+  assert.equal(hash(json(before07e063e(lab))), previousLabHash);
   assert.deepEqual(lab, before, "Historical restoration preserves maintained input");
 });
 
@@ -54,10 +58,10 @@ test("TPT leads healthcare funding and the summary covers gait and bone research
 });
 
 test("the standard funding row, adjacent home partner and healthcare award preserve all other page output", () => {
-  const current = pages(), previous = pages(beforeTpt(lab), beforeTptIndex(index));
+  const current = pages(), previous = pages(beforeTpt(beforeCriderOverview(lab)), beforeTptIndex(index));
   assert.deepEqual(current.map((page) => page.route), previous.map((page) => page.route));
   for (const [i, page] of current.entries()) {
-    assert.equal(beforeTptHtml(page.body, page.route), previous[i].body, page.route);
+    assert.equal(beforeTptHtml(beforeCriderOverviewHtml(page.body, page.route), page.route), previous[i].body, page.route);
     assert.equal(page.description, page.route === "/research/browse/topics/healthcare-biomechanics/" ? healthcareSummary : previous[i].description);
     assert.equal(page.title, previous[i].title);
   }
@@ -107,7 +111,8 @@ test("exact normalization cannot hide unrelated data edits or altered, missing o
   const data = structuredClone(lab), config = structuredClone(index);
   data.projects.at(-1).title += " Changed";
   config.groups[0].items[0].publications.reverse();
-  assert.notEqual(hash(json(beforeTpt(data))), previousLabHash);
+  assert.equal(hash(json(before07e063e(lab))), previousLabHash, "Unchanged content must match before the unrelated mutation");
+  assert.notEqual(hash(json(before07e063e(data))), previousLabHash);
   assert.notEqual(hash(json(beforeTptIndex(config))), previousIndexHash);
   for (const page of pages().filter((page) => ["/", "/cv/", "/research/browse/topics/healthcare-biomechanics/"].includes(page.route))) {
     const fragment = page.route === "/" ? '<li>' + escape(tptAward.sponsor) + '</li>' : page.route === "/cv/" ? tptFundingRow : '<p class="lead">' + healthcareSummary + '</p>';

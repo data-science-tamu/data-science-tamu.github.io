@@ -21,6 +21,16 @@ export const criderProject = {
   image: "/assets/images/crider-seamer.png",
   alt: "Can seamer monitoring workflow with vibration spectrograms, CNN features and Transformer probabilities for Running, Starved and Down.",
 };
+export const criderOverviewProject = {
+  ...criderProject,
+  paragraphs: [
+    ["Motivation.", "Motivation. In high-speed food manufacturing, unexpected stoppages of automatic can seamers can disrupt entire production lines, resulting in substantial productivity losses and downtime costs. Early identification of impending operational failures is therefore critical to maintaining production efficiency."],
+    ["Objective.", "Objective. This project aims to develop a real-time predictive monitoring system that anticipates unexpected machine stoppages using multichannel vibration data, enabling operators to take preventive action before production is interrupted."],
+    ["Challenges.", "Challenges. One fundamental challenge is the lack of accurately labeled failure precursors. While existing production logs record when machines stop, they do not capture when abnormal vibration patterns first emerge. Furthermore, distinguishing failure-related vibration changes from normal fluctuations in operating speed and material supply is particularly challenging."],
+    ["Tasks.", "Tasks. We developed a data-driven labeling framework that aligns historical production logs with statistically detected changes in vibration signals. Using these labels, we designed a CNN–Transformer architecture that extracts time-frequency features from multichannel vibration spectrograms and learns the temporal evolution of machine operating conditions through self-attention."],
+    ["Results.", "Results. We developed and field-tested a real-time monitoring system that continuously estimates machine operating conditions using vibration signals alone. Field observations demonstrated the feasibility of identifying abnormal operating patterns before recorded machine stoppages, providing a foundation for predictive intervention and downtime reduction in industrial manufacturing."],
+  ].map(([label, text]) => ({ text, html: text, label })),
+};
 export const criderRoutes = [
   "/research/",
   "/research/ai-for-systems/",
@@ -30,9 +40,19 @@ export const criderRoutes = [
 const message = "Exact approved Crider addition";
 const count = (values, id) => values.filter((value) => value === id).length;
 
+// Only the exact approved overview can become the original two-field fixture.
+export function beforeCriderOverview(lab) {
+  const data = structuredClone(lab);
+  const projects = data.projects.filter((project) => project.id === criderProject.id);
+  assert.equal(projects.length, 1, message + ": overview project");
+  assert.deepEqual(projects[0].paragraphs, criderOverviewProject.paragraphs, message + ": overview paragraphs");
+  projects[0].paragraphs = structuredClone(criderProject.paragraphs);
+  return data;
+}
+
 // Validate the complete addition before reversing only its appended records.
 export function beforeCrider(lab) {
-  const data = beforeTpt(lab), id = criderProject.id;
+  const data = beforeCriderOverview(beforeTpt(lab)), id = criderProject.id;
   assert.equal(data.projects.filter((project) => project.id === id).length, 1, message);
   assert.deepEqual(data.projects.at(-1), criderProject, message);
   assert.deepEqual(data.research.areas.filter((area) => area.projects.includes(id)).map((area) => area.slug), ["ai-for-systems"], message);
@@ -57,15 +77,22 @@ export function beforeCriderRaw(raw) {
   assert.equal(raw, JSON.stringify(data, null, 2) + "\n", "Canonical JSON formatting remains exact");
   return JSON.stringify(beforeCrider(data), null, 2) + "\n";
 }
-export const criderArticle = () => researchRenderers(
+export const criderArticle = (project = criderOverviewProject) => researchRenderers(
   imageRenderer(new URL("../public/", import.meta.url).pathname), new Map(), new Map(),
-).project(criderProject);
+).project(project);
+
+export function beforeCriderOverviewHtml(html, route) {
+  if (!criderRoutes.includes(route)) return html;
+  const article = criderArticle();
+  assert.equal(html.split(article).length - 1, 1, message + ": rendered overview");
+  return html.replace(article, criderArticle(criderProject));
+}
 
 // Historical HTML hashes retain every byte except these exact new fragments.
 export function beforeCriderHtml(html, route) {
-  html = beforeTptHtml(html, route);
+  html = beforeCriderOverviewHtml(beforeTptHtml(html, route), route);
   if (!criderRoutes.includes(route)) return html;
-  const article = criderArticle();
+  const article = criderArticle(criderProject);
   assert.equal(html.split(article).length - 1, 1, message + ": rendered article");
   html = html.replace(article, "");
   if (route === "/research/") {
