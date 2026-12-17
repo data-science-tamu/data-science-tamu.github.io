@@ -1,5 +1,9 @@
 # Website History
 
+## Crider project overview
+
+Replaced Goal and Method with the approved Motivation, Objective, Challenges, Tasks and Results paragraphs. Comparing all 80 build files confirmed that only the Crider body changed on four research pages. Chromium and Firefox checks verified the exact text, mobile and desktop layout, keyboard controls and full-size image access. The title and reviewed PNG are unchanged.
+
 ## Crider caption correction
 
 Removed the unrequested Image credit link without a replacement. Comparison of all 80 build files confirmed that only this link changed on the four research pages. The caption retains the full-size figure link, tested in Chromium and Firefox with and without JavaScript. The PNG and its metadata are unchanged.

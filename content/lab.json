@@ -943,14 +943,29 @@
       "title": "Operational Failure Prediction in Smart Manufacturing Using Vibration Data (Crider Foods)",
       "paragraphs": [
         {
-          "text": "Goal: Give operators early warning of unexpected can seamer stoppages.",
-          "html": "Goal: Give operators early warning of unexpected can seamer stoppages.",
-          "label": "Goal:"
+          "text": "Motivation. In high-speed food manufacturing, unexpected stoppages of automatic can seamers can disrupt entire production lines, resulting in substantial productivity losses and downtime costs. Early identification of impending operational failures is therefore critical to maintaining production efficiency.",
+          "html": "Motivation. In high-speed food manufacturing, unexpected stoppages of automatic can seamers can disrupt entire production lines, resulting in substantial productivity losses and downtime costs. Early identification of impending operational failures is therefore critical to maintaining production efficiency.",
+          "label": "Motivation."
         },
         {
-          "text": "Method: A Transformer trained on vibration changes aligned with historical stops estimates the current machine state from live vibration signals.",
-          "html": "Method: A Transformer trained on vibration changes aligned with historical stops estimates the current machine state from live vibration signals.",
-          "label": "Method:"
+          "text": "Objective. This project aims to develop a real-time predictive monitoring system that anticipates unexpected machine stoppages using multichannel vibration data, enabling operators to take preventive action before production is interrupted.",
+          "html": "Objective. This project aims to develop a real-time predictive monitoring system that anticipates unexpected machine stoppages using multichannel vibration data, enabling operators to take preventive action before production is interrupted.",
+          "label": "Objective."
+        },
+        {
+          "text": "Challenges. One fundamental challenge is the lack of accurately labeled failure precursors. While existing production logs record when machines stop, they do not capture when abnormal vibration patterns first emerge. Furthermore, distinguishing failure-related vibration changes from normal fluctuations in operating speed and material supply is particularly challenging.",
+          "html": "Challenges. One fundamental challenge is the lack of accurately labeled failure precursors. While existing production logs record when machines stop, they do not capture when abnormal vibration patterns first emerge. Furthermore, distinguishing failure-related vibration changes from normal fluctuations in operating speed and material supply is particularly challenging.",
+          "label": "Challenges."
+        },
+        {
+          "text": "Tasks. We developed a data-driven labeling framework that aligns historical production logs with statistically detected changes in vibration signals. Using these labels, we designed a CNN–Transformer architecture that extracts time-frequency features from multichannel vibration spectrograms and learns the temporal evolution of machine operating conditions through self-attention.",
+          "html": "Tasks. We developed a data-driven labeling framework that aligns historical production logs with statistically detected changes in vibration signals. Using these labels, we designed a CNN–Transformer architecture that extracts time-frequency features from multichannel vibration spectrograms and learns the temporal evolution of machine operating conditions through self-attention.",
+          "label": "Tasks."
+        },
+        {
+          "text": "Results. We developed and field-tested a real-time monitoring system that continuously estimates machine operating conditions using vibration signals alone. Field observations demonstrated the feasibility of identifying abnormal operating patterns before recorded machine stoppages, providing a foundation for predictive intervention and downtime reduction in industrial manufacturing.",
+          "html": "Results. We developed and field-tested a real-time monitoring system that continuously estimates machine operating conditions using vibration signals alone. Field observations demonstrated the feasibility of identifying abnormal operating patterns before recorded machine stoppages, providing a foundation for predictive intervention and downtime reduction in industrial manufacturing.",
+          "label": "Results."
         }
       ],
       "image": "/assets/images/crider-seamer.png",

@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { dimensions, escape, imageRenderer } from "../src/helpers.mjs";
 import { createPages, layout } from "../src/templates.mjs";
 import { createResearchBrowsePages, resolveResearchIndex } from "../src/research-index.mjs";
-import { beforeCrider, beforeCriderIndex, beforeCriderRaw, beforeCriderHtml, criderArticle, criderProject, criderRoutes } from "./crider-seamer-expectations.mjs";
+import { beforeCrider, beforeCriderIndex, beforeCriderRaw, beforeCriderHtml, beforeCriderOverview, beforeCriderOverviewHtml, criderArticle, criderProject, criderOverviewProject, criderRoutes } from "./crider-seamer-expectations.mjs";
 import { beforeTpt } from "./tpt-funding-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -24,10 +24,21 @@ const block = (page) => page.body.match(/<article class="project" id="crider-sea
 
 test("Crider is one exact appended canonical project and systems mapping; every prior lab byte is preserved", () => {
   const before = structuredClone(lab);
-  assert.deepEqual(lab.projects.at(-1), criderProject);
+  assert.deepEqual(lab.projects.at(-1), criderOverviewProject);
   assert.equal(Object.hasOwn(lab.projects.at(-1), "prefix"), false);
   assert.equal(hash(beforeCriderRaw(read("content/lab.json"))), previousLabHash);
   assert.deepEqual(lab, before, "Historical input restoration must not mutate current content");
+});
+
+test("Crider replaces Goal and Method with exactly the five approved paragraphs, identical text/HTML and period labels in order", () => {
+  const project = lab.projects.find((item) => item.id === criderProject.id);
+  assert.deepEqual(project.paragraphs, criderOverviewProject.paragraphs);
+  assert.deepEqual(project.paragraphs.map((item) => item.label), ["Motivation.", "Objective.", "Challenges.", "Tasks.", "Results."]);
+  for (const item of project.paragraphs) {
+    assert.equal(item.text, item.html);
+    assert.ok(item.text.startsWith(item.label + " "));
+    assert.doesNotMatch(item.html, /^(?:Goal|Method):|<[^>]+>/);
+  }
 });
 
 test("only the two existing Cannery 4.0 Phase 2 project mappings gain Crider at the end", () => {
@@ -70,8 +81,11 @@ test("the four authorized pages retain the exact heading, fields and sole full-s
     const article = block(page);
     assert.equal(article, expected, page.route);
     assert.equal(page.body.split(expected).length - 1, 1, page.route + ": no duplicate project");
-    const fields = criderProject.paragraphs.map((item) => '<li><strong>' + item.label + '</strong>' + item.html.slice(item.label.length) + '</li>').join("");
+    const fields = criderOverviewProject.paragraphs.map((item) => '<li><strong>' + item.label + '</strong>' + item.html.slice(item.label.length) + '</li>').join("");
     assert.ok(article.includes('<h3>' + escape(criderProject.title) + '</h3><ul class="project-fields">' + fields + '</ul>'));
+    assert.deepEqual([...article.matchAll(/<li><strong>([^<]+)<\/strong>([^<]+)<\/li>/g)].map(([, label, text]) => ({ text: label + text, html: label + text, label })), criderOverviewProject.paragraphs);
+    assert.equal(article.split('<ul class="project-fields">').length - 1, 1);
+    assert.doesNotMatch(article, /<strong>(?:Goal|Method):<\/strong>/);
     const caption = article.match(/<figcaption>([\s\S]*?)<\/figcaption>/)[1];
     assert.equal(caption, escape(criderProject.title) + ' <a href="' + criderProject.image + '" data-figure-open data-figure-title="' + escape(criderProject.title) + '">View full-size figure <span aria-hidden="true">&#8599;</span></a>');
     assert.deepEqual([...article.matchAll(/\bhref="([^"]+)"/g)].map((match) => match[1]), [criderProject.image, criderProject.image]);
@@ -87,8 +101,8 @@ test("the four authorized pages retain the exact heading, fields and sole full-s
   }
 });
 
-test("reversing exactly the title and removed prefix restores the previous Crider data and HTML", () => {
-  const before = structuredClone(lab), data = structuredClone(lab);
+test("reversing exactly the approved overview, title and removed prefix restores the previous Crider data and HTML", () => {
+  const before = structuredClone(lab), data = beforeCriderOverview(lab);
   const oldTitle = "Anticipating Can Seamer Stoppages (Crider Foods)";
   const prefix = {
     text: "Representative photo: Automatic Can Seamer by Maxzimum101 (cropped and resized), CC BY-SA 4.0.",
@@ -100,9 +114,23 @@ test("reversing exactly the title and removed prefix restores the previous Cride
   const current = pages(), historical = pages(data);
   assert.deepEqual(current.filter((page, i) => page.body !== historical[i].body).map((page) => page.route), criderRoutes);
   for (const [i, page] of current.entries()) {
-    const article = block(page);
-    const restored = article ? page.body.replace(article, article.replace('</h3>', '</h3><p class="small">' + prefix.html + '</p>')).replaceAll(escape(criderProject.title), escape(oldTitle)) : page.body;
+    const body = beforeCriderOverviewHtml(page.body, page.route), article = block({ body });
+    const restored = article ? body.replace(article, article.replace('</h3>', '</h3><p class="small">' + prefix.html + '</p>')).replaceAll(escape(criderProject.title), escape(oldTitle)) : body;
     assert.equal(restored, historical[i].body, page.route);
+  }
+  assert.deepEqual(lab, before);
+});
+
+test("reversing only the exact approved overview restores the former fields and changes only the four authorized page bodies", () => {
+  const before = structuredClone(lab), data = beforeCriderOverview(lab);
+  assert.deepEqual(data.projects.at(-1), criderProject);
+  const current = pages(), historical = pages(data);
+  assert.deepEqual(current.map((page) => page.route), historical.map((page) => page.route));
+  assert.deepEqual(current.filter((page, i) => page.body !== historical[i].body).map((page) => page.route), criderRoutes);
+  for (const [i, page] of current.entries()) {
+    assert.equal(beforeCriderOverviewHtml(page.body, page.route), historical[i].body, page.route);
+    assert.equal(page.title, historical[i].title, page.route);
+    assert.equal(page.description, historical[i].description, page.route);
   }
   assert.deepEqual(lab, before);
 });
@@ -117,18 +145,44 @@ test("reversing only the new rendered fragments restores every previous page wit
   assert.deepEqual({ lab, index }, before);
 });
 
-test("a canonical Crider method edit propagates only to its four authorized pages without invented citations", () => {
+test("a canonical Crider Tasks edit propagates only to its four authorized pages without invented citations", () => {
   const data = structuredClone(lab), project = data.projects.find((item) => item.id === criderProject.id);
   assert.ok(project, "Canonical Crider project exists before in-memory refinement");
-  const marker = " Canonical Crider method refinement.";
-  project.paragraphs[1].text += marker;
-  project.paragraphs[1].html += marker;
+  const tasks = project.paragraphs.find((item) => item.label === "Tasks.");
+  assert.ok(tasks, "Approved Tasks paragraph exists before in-memory refinement");
+  const marker = " Canonical Crider Tasks refinement.";
+  tasks.text += marker;
+  tasks.html += marker;
   const before = structuredClone({ data, index }), previous = pages(), next = pages(data);
   assert.deepEqual(next.filter((page, i) => page.body !== previous[i].body).map((page) => page.route), criderRoutes);
   const expected = block(next.find((page) => page.route === "/research/"));
   assert.ok(expected.includes(marker));
   for (const page of next.filter(block)) assert.equal(block(page), expected, page.route);
   assert.deepEqual({ data, index }, before);
+});
+
+test("overview restoration rejects changes to every approved field, missing, duplicate, reordered, old or extra paragraphs", () => {
+  const mutations = criderOverviewProject.paragraphs.flatMap((_, i) => ["text", "html", "label"].flatMap((key) => [
+    (project) => { project.paragraphs[i][key] += " Changed"; },
+    (project) => { delete project.paragraphs[i][key]; },
+  ]));
+  mutations.push(
+    (project) => project.paragraphs.pop(),
+    (project) => project.paragraphs.push(structuredClone(project.paragraphs[0])),
+    (project) => project.paragraphs.reverse(),
+    (project) => { project.paragraphs = structuredClone(criderProject.paragraphs); },
+    (project) => project.paragraphs.unshift(structuredClone(criderProject.paragraphs[0])),
+    (project) => project.paragraphs.push(structuredClone(criderProject.paragraphs[1])),
+    (project) => { project.paragraphs[0].kind = "paragraph"; },
+  );
+  for (const mutate of mutations) {
+    const data = structuredClone(lab);
+    mutate(data.projects.at(-1));
+    const before = structuredClone(data);
+    assert.throws(() => beforeCriderOverview(data), /Exact approved Crider addition/);
+    assert.throws(() => beforeCrider(data), /Exact approved Crider addition/);
+    assert.deepEqual(data, before, "Rejected restoration must not mutate its input");
+  }
 });
 
 test("historical restoration rejects missing, altered, duplicated, reordered or additionally mapped Crider data", () => {
@@ -167,7 +221,32 @@ test("historical restoration cannot hide unrelated content edits or altered Crid
   config.groups[0].items[0].publications.reverse();
   assert.notEqual(hash(JSON.stringify(beforeCriderIndex(config), null, 2) + "\n"), previousIndexHash);
   const page = pages().find((item) => item.route === "/research/");
-  assert.throws(() => beforeCriderHtml(page.body.replace("Give operators early warning", "Changed goal"), page.route), /Exact approved Crider addition/);
-  assert.throws(() => beforeCriderHtml(page.body.replace("Give operators early warning", '<a href="/unapproved/">Give operators early warning</a>'), page.route), /Exact approved Crider addition/);
+  const target = "In high-speed food manufacturing";
+  assert.ok(page.body.includes(target), "Mutation target must exist in the approved overview");
+  assert.throws(() => beforeCriderHtml(page.body.replace(target, "Changed motivation"), page.route), /Exact approved Crider addition/);
+  assert.throws(() => beforeCriderHtml(page.body.replace(target, '<a href="/unapproved/">' + target + '</a>'), page.route), /Exact approved Crider addition/);
   assert.throws(() => beforeCriderHtml(page.body + criderArticle(), page.route), /Exact approved Crider addition/);
+});
+
+test("historical HTML restoration rejects altered text, labels, order, missing, duplicate or old overview fields", () => {
+  const page = pages().find((item) => item.route === "/research/");
+  const fields = page.body.match(/<article class="project" id="crider-seamer">[\s\S]*?(<ul class="project-fields">[\s\S]*?<\/ul>)/)[1];
+  const items = [...fields.matchAll(/<li>[\s\S]*?<\/li>/g)].map((match) => match[0]);
+  assert.equal(items.length, 5);
+  const oldFields = criderArticle(criderProject).match(/<ul class="project-fields">[\s\S]*?<\/ul>/)[0];
+  for (const replacement of [
+    fields.replace("In high-speed food manufacturing", "Changed motivation"),
+    fields.replace("<strong>Motivation.</strong>", "<strong>Motivation:</strong>"),
+    fields.replace("<strong>Tasks.</strong>", "Tasks."),
+    fields.replace("CNN–Transformer", "CNN-Transformer"),
+    '<ul class="project-fields">' + items.toReversed().join("") + '</ul>',
+    fields.replace(items[0], ""),
+    fields.replace(items[0], items[0] + items[0]),
+    oldFields,
+  ]) {
+    const changed = page.body.replace(fields, replacement);
+    assert.notEqual(changed, page.body, "Each HTML mutation must change the approved overview");
+    assert.throws(() => beforeCriderOverviewHtml(changed, page.route), /Exact approved Crider addition/);
+    assert.throws(() => beforeCriderHtml(changed, page.route), /Exact approved Crider addition/);
+  }
 });
