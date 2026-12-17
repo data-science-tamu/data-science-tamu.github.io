@@ -1,5 +1,9 @@
 # Website History
 
+## Virtual qualification of metal parts | 2026-12-17
+
+Added the approved five-part overview and original PNG to Research, AI for Engineering Processes, Advanced Manufacturing & Materials, and Virtual Testing & Qualification. The index now pads only single-digit numbers, preserving 01 through 09 and displaying 10 correctly. All four pages matched the expected additions; the other 76 files were byte-identical. Chromium and Firefox checks covered mobile and desktop text, accessibility, keyboard focus, zoom and no-script original image access.
+
 ## Crider project overview
 
 Replaced Goal and Method with the approved Motivation, Objective, Challenges, Tasks and Results paragraphs. Comparing all 80 build files confirmed that only the Crider body changed on four research pages. Chromium and Firefox checks verified the exact text, mobile and desktop layout, keyboard controls and full-size image access. The title and reviewed PNG are unchanged.

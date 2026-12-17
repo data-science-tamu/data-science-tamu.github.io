@@ -1,5 +1,7 @@
 # Academic Website Release Tasks
 
+- [x] Confirm the virtual qualification project, exact copy, category placement, accessible figure and unchanged surrounding pages.
+
 - [x] Verify the exact Crider overview, unchanged figure and full-size link on all four pages.
 
 - [x] Check that the only public change is removal of the Crider credit anchor on four routes.

@@ -35,7 +35,8 @@
             "nanosensor-monitoring",
             "robust-design",
             "functional-data-calibration",
-            "water-sensing"
+            "water-sensing",
+            "lift-vital"
           ],
           "publications": [
             "J3",
@@ -220,7 +221,9 @@
           "slug": "virtual-testing-qualification",
           "label": "Virtual Testing & Qualification",
           "summary": "Research supporting data-driven qualification and computational evaluation, not a claim of completed certification.",
-          "projects": [],
+          "projects": [
+            "lift-vital"
+          ],
           "publications": [],
           "funding": [
             "VITAL: Virtual Qualification and Certification of an Advanced Structural Material Leveraging Advanced Data-Driven Approaches",

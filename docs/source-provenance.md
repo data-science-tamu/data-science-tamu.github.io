@@ -1,5 +1,11 @@
 # Source Provenance
 
+## LIFT VITAL optical tomography | 2026-12-17
+
+The owner approved the title and five labeled paragraphs for `lift-vital`; `content/lab.json` retains their exact wording and the supplied alt text. The [approved PNG](../public/assets/images/lift-vital.png) is copied without alteration: 2560 × 1504 pixels, mode 0644, SHA-256 `a17393de7a2911d6bff18c09166d70d475c7acf5a9a5c521383ae12ce2df6764`. Only these approved public materials are included.
+
+The canonical project is appended to AI for Engineering Processes, Advanced Manufacturing & Materials and Virtual Testing & Qualification. The Research overview index and article are generated automatically. All four pages use shared labeled-paragraph and full-size figure rendering, without a prefix, collaborator, credit or citation. Existing funding and publication records are unchanged.
+
 ## TPT Collaborative Seed Grant | 2026-12-16
 
 The owner confirmed publication of the Texas A&M University Division of Research award. The December 14, 2026 notice establishes a March 2027 through February 2028 project period and a $50,000 project total. The proposal identifies Jangho Park as PI and Jaesung Lee, Jeong Ho Kim and Marcia G. Ory as Co-PIs. Lee leads statistical modeling and validation. No individual allocation is stated. This internal award brings the eight project totals to $3,127,219 without changing the federal or federal PI figures. Source documents remain private.

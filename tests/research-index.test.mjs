@@ -11,6 +11,7 @@ import { normalizePastRosterHtml, normalizePastRosterRaw } from "./people-partne
 import { normalizeCourseBulletsHtml, normalizeCourseDetailsRaw } from "./course-bullet-expectations.mjs";
 import { normalizeHomeIconsHtml } from "./home-icon-expectations.mjs";
 import { beforeCrider, beforeCriderIndex } from "./crider-seamer-expectations.mjs";
+import { beforeLiftVital, beforeLiftVitalIndex } from "./lift-vital-expectations.mjs";
 
 import { validateFigureOriginals } from "../src/figure-originals.mjs";
 import * as publications from "../src/publications.mjs";
@@ -66,7 +67,7 @@ test("historical body hashes allow only approved Home/People composition and exa
     { ...baseline.bodies, "/": home.homeBodySha256 });
 });
 test("maintained browse config preserves approved Topics/Problems exactly with only Methods removed", () => {
-  const { asOf, ...mapping } = beforeCriderIndex(config());
+  const { asOf, ...mapping } = beforeCriderIndex(beforeLiftVitalIndex(config()));
   assert.equal(asOf, "2026-11", "explicit local-preview month, separate from approved mappings");
   assert.equal(hash(JSON.stringify(mapping, null, 2) + "\n"), baseline.activeMapSha256);
 });
@@ -240,7 +241,7 @@ test("digital-twin foundational work and future implant award retain explicit li
     assert.ok(section(page.body, "Funded Research").includes(escape("06/2027\u201305/2030")));
   }
   const virtual = pages.find((p) => p.route === "/research/browse/problems/virtual-testing-qualification/").body;
-  assert.equal(section(virtual, "Research Projects"), undefined);
+  assert.deepEqual(projectBlocks(section(virtual, "Research Projects")).map((match) => match[1]), ["lift-vital"]);
   assert.equal(section(virtual, "Publications"), undefined);
   assert.ok(section(virtual, "Funded Research"));
 });
@@ -345,7 +346,7 @@ test("browse projects retain original figures, complete citation context and uni
   }
 });
 
-for (const canonical of beforeCrider(lab).projects) test('one canonical project edit propagates only to its mapped pages: ' + canonical.id, async () => {
+for (const canonical of beforeCrider(beforeLiftVital(lab)).projects) test('one canonical project edit propagates only to its mapped pages: ' + canonical.id, async () => {
   const { resolveResearchIndex, createResearchBrowsePages } = await implementation();
   const data = structuredClone(lab), index = config();
   const edited = data.projects.find((p) => p.id === canonical.id);

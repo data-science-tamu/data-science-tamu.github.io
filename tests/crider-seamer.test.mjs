@@ -8,10 +8,12 @@ import { createPages, layout } from "../src/templates.mjs";
 import { createResearchBrowsePages, resolveResearchIndex } from "../src/research-index.mjs";
 import { beforeCrider, beforeCriderIndex, beforeCriderRaw, beforeCriderHtml, beforeCriderOverview, beforeCriderOverviewHtml, criderArticle, criderProject, criderOverviewProject, criderRoutes } from "./crider-seamer-expectations.mjs";
 import { beforeTpt } from "./tpt-funding-expectations.mjs";
+import { beforeLiftVital, beforeLiftVitalIndex, beforeLiftVitalRaw } from "./lift-vital-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const lab = JSON.parse(read("content/lab.json")), index = JSON.parse(read("content/research-index.json"));
+// Keep Crider's historical inventories and negative guards after validating the new addition.
+const lab = beforeLiftVital(JSON.parse(read("content/lab.json"))), index = beforeLiftVitalIndex(JSON.parse(read("content/research-index.json")));
 const site = JSON.parse(read("content/site.json")), img = imageRenderer(path.join(root, "public"));
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const previousLabHash = "b58301dec78e962568e6519085f196772b4c006c43425cba17fa1000e841ebfb";
@@ -26,7 +28,7 @@ test("Crider is one exact appended canonical project and systems mapping; every 
   const before = structuredClone(lab);
   assert.deepEqual(lab.projects.at(-1), criderOverviewProject);
   assert.equal(Object.hasOwn(lab.projects.at(-1), "prefix"), false);
-  assert.equal(hash(beforeCriderRaw(read("content/lab.json"))), previousLabHash);
+  assert.equal(hash(beforeCriderRaw(beforeLiftVitalRaw(read("content/lab.json")))), previousLabHash);
   assert.deepEqual(lab, before, "Historical input restoration must not mutate current content");
 });
 

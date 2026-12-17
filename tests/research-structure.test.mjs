@@ -7,6 +7,7 @@ import { createPages, layout } from "../src/templates.mjs";
 import { imageRenderer, escape } from "../src/helpers.mjs";
 import { publicationCitation, publicationPresentation, publicationReferences } from "../src/publications.mjs";
 import { beforeCrider } from "./crider-seamer-expectations.mjs";
+import { beforeLiftVital } from "./lift-vital-expectations.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -116,7 +117,7 @@ test("overview has real headings and lists with complete original items", () => 
 });
 
 test("all eight projects label facts, distinguish collaborators and nest notes under citations", () => {
-  const historical = createPages(site, beforeCrider(lab), imageRenderer(path.join(root, "public")));
+  const historical = createPages(site, beforeCrider(beforeLiftVital(lab)), imageRenderer(path.join(root, "public")));
   for (const page of historical.filter((page) => page.route.startsWith("/research/"))) {
     for (const [, id, html] of page.body.matchAll(/<article class="project" id="([^"]+)">([\s\S]*?)<\/article>/g)) {
       const p = lab.projects.find((p) => p.id === id);
@@ -149,7 +150,7 @@ test("all eight projects label facts, distinguish collaborators and nest notes u
 test("canonical citations use approved corrections while unrelated text retains the original hashes", () => {
   const baseline = JSON.parse(read("tests/research-paragraph-baseline.json"));
   const corrections = JSON.parse(read("tests/fixtures/cv-research-corrections.json"));
-  for (const p of beforeCrider(lab).projects) {
+  for (const p of beforeCrider(beforeLiftVital(lab)).projects) {
     const original = baseline.projects.find((item) => item.id === p.id);
     const oldCitations = corrections.projects[p.id];
     assert.deepEqual(p.paragraphs.filter((item) => item.kind === "citation").map((item) => item.recordId),
