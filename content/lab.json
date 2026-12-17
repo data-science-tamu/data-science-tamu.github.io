@@ -669,7 +669,8 @@
           "nanosensor-monitoring",
           "robust-design",
           "functional-data-calibration",
-          "water-sensing"
+          "water-sensing",
+          "lift-vital"
         ]
       },
       {
@@ -970,6 +971,39 @@
       ],
       "image": "/assets/images/crider-seamer.png",
       "alt": "Can seamer monitoring workflow with vibration spectrograms, CNN features and Transformer probabilities for Running, Starved and Down."
+    },
+    {
+      "id": "lift-vital",
+      "title": "Virtual Qualification of Additively Manufactured Metal Parts Using In-Process Optical Tomography",
+      "paragraphs": [
+        {
+          "text": "Motivation. Conventional qualification of additively manufactured metal parts relies heavily on destructive mechanical testing to verify that parts meet performance requirements. Repeatedly manufacturing and testing specimens across new builds and production sites introduces substantial costs and delays, limiting the broader industrial adoption of metal additive manufacturing.",
+          "html": "Motivation. Conventional qualification of additively manufactured metal parts relies heavily on destructive mechanical testing to verify that parts meet performance requirements. Repeatedly manufacturing and testing specimens across new builds and production sites introduces substantial costs and delays, limiting the broader industrial adoption of metal additive manufacturing.",
+          "label": "Motivation."
+        },
+        {
+          "text": "Objective. This project aims to develop a virtual qualification framework that leverages in-process optical tomography (OT) images to predict the probability distributions of mechanical properties for individual parts manufactured through laser powder bed fusion. The ultimate goal is to significantly reduce the number and cost of physical tests required for qualification.",
+          "html": "Objective. This project aims to develop a virtual qualification framework that leverages in-process optical tomography (OT) images to predict the probability distributions of mechanical properties for individual parts manufactured through laser powder bed fusion. The ultimate goal is to significantly reduce the number and cost of physical tests required for qualification.",
+          "label": "Objective."
+        },
+        {
+          "text": "Challenges. Even parts manufactured using the same design and machine type can exhibit considerable variations in mechanical properties across production sites, across builds, and among parts within a single build. While in-process monitoring generates rich layer-by-layer imaging data, historical datasets from different projects are often small, with sparse mechanical test results. Learning transferable relationships between process observations and mechanical properties from these heterogeneous datasets presents a fundamental challenge.",
+          "html": "Challenges. Even parts manufactured using the same design and machine type can exhibit considerable variations in mechanical properties across production sites, across builds, and among parts within a single build. While in-process monitoring generates rich layer-by-layer imaging data, historical datasets from different projects are often small, with sparse mechanical test results. Learning transferable relationships between process observations and mechanical properties from these heterogeneous datasets presents a fundamental challenge.",
+          "label": "Challenges."
+        },
+        {
+          "text": "Tasks. We developed a multi-source learning framework that integrates layer-by-layer OT images with limited mechanical testing data from multiple projects and production sites. Specifically, we developed an aligned Gaussian process model that learns shared relationships between process characteristics and mechanical properties while accounting for systematic differences across datasets and quantifying predictive uncertainty.",
+          "html": "Tasks. We developed a multi-source learning framework that integrates layer-by-layer OT images with limited mechanical testing data from multiple projects and production sites. Specifically, we developed an aligned Gaussian process model that learns shared relationships between process characteristics and mechanical properties while accounting for systematic differences across datasets and quantifying predictive uncertainty.",
+          "label": "Tasks."
+        },
+        {
+          "text": "Results. The resulting framework predicts part-specific probability distributions of tensile strength and ductility for new builds. These distributions enable probabilistic assessments of whether individual parts meet specified mechanical property requirements, providing a foundation for virtual qualification with significantly reduced reliance on destructive testing.",
+          "html": "Results. The resulting framework predicts part-specific probability distributions of tensile strength and ductility for new builds. These distributions enable probabilistic assessments of whether individual parts meet specified mechanical property requirements, providing a foundation for virtual qualification with significantly reduced reliance on destructive testing.",
+          "label": "Results."
+        }
+      ],
+      "image": "/assets/images/lift-vital.png",
+      "alt": "Layer-by-layer optical tomography images and sparse mechanical tests from past projects inform predictions of tensile strength and ductility for each part in a new build."
     }
   ],
   "news": [

@@ -7,9 +7,11 @@ import { createResearchBrowsePages, resolveResearchIndex } from "../src/research
 import { escape, imageRenderer } from "../src/helpers.mjs";
 import { beforeTpt, beforeTptIndex, beforeTptHtml, tptAward, tptFundingRow, tptPartners, fundingSummary, healthcareSummary } from "./tpt-funding-expectations.mjs";
 import { beforeCriderOverview, beforeCriderOverviewHtml } from "./crider-seamer-expectations.mjs";
+import { beforeLiftVital, beforeLiftVitalIndex, beforeLiftVitalRaw } from "./lift-vital-expectations.mjs";
 
 const read = (file) => fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
-const lab = JSON.parse(read("content/lab.json")), index = JSON.parse(read("content/research-index.json"));
+// Preserve the funding release's exact inventories and mutation targets.
+const lab = beforeLiftVital(JSON.parse(read("content/lab.json"))), index = beforeLiftVitalIndex(JSON.parse(read("content/research-index.json")));
 const site = JSON.parse(read("content/site.json")), img = imageRenderer(new URL("../public/", import.meta.url).pathname);
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const json = (data) => JSON.stringify(data, null, 2) + "\n";
@@ -33,7 +35,7 @@ test("TPT is the exact first funding record and only the approved lab fields dif
   assert.deepEqual(lab.faculty.funding.items[0], tptAward);
   assert.equal(lab.faculty.funding.summary, fundingSummary);
   assert.deepEqual(lab.faculty.partners.groups[1].items, tptPartners);
-  assert.equal(read("content/lab.json"), json(lab));
+  assert.equal(beforeLiftVitalRaw(read("content/lab.json")), json(lab));
   assert.equal(hash(json(before07e063e(lab))), previousLabHash);
   assert.deepEqual(lab, before, "Historical restoration preserves maintained input");
 });
@@ -52,7 +54,9 @@ test("TPT leads healthcare funding and the summary covers gait and bone research
   const healthcare = index.groups[0].items.find((item) => item.slug === "healthcare-biomechanics");
   assert.equal(healthcare.funding[0], tptAward.title);
   assert.equal(healthcare.summary, healthcareSummary);
-  assert.equal(read("content/research-index.json"), json(index));
+  const raw = read("content/research-index.json");
+  assert.equal(raw, json(JSON.parse(raw)));
+  assert.equal(json(beforeLiftVitalIndex(JSON.parse(raw))), json(index));
   assert.equal(hash(json(beforeTptIndex(index))), previousIndexHash);
   assert.deepEqual(index, before);
 });
