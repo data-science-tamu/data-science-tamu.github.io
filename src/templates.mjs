@@ -21,7 +21,7 @@ const list = (items, bulleted = false) =>
 const awardItem = (award) =>
   `<li>${rich(award.html)}${award.details?.length ? list(award.details, true) : ""}</li>`;
 function fundingItem(item) {
-  const lead = `${e(item.role)}, ${e(item.sponsor)} &middot; ${e(item.period)} &middot; ${e(item.amount)}`;
+  const lead = `${e(item.role)}, ${e(item.sponsor)}, ${e(item.period)}, ${e(item.amount)}`;
   const title = item.href ? `<a href="${e(item.href)}">${e(item.title)}</a>` : e(item.title);
   return `<li><h3 class="funding-lead">${lead}</h3><ul><li>${title}</li>${item.details ? `<li>${e(item.details)}</li>` : ""}</ul></li>`;
 }
@@ -234,7 +234,7 @@ export function layout(site, page, facultyName, researchAreas, browseGroups = []
 <header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="${e(site.title)} home"><span>${e(site.title)}<small>${e(site.institution)}</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>Menu <span aria-hidden="true">&#9776;</span></button><nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">${nav.map(([href, label]) => href === "/research/" ? researchDisclosure(researchAreas, "header-research-directions", page.route, false, browseGroups) : `<a href="${href}"${href === page.route ? ` aria-current="page"` : ""}>${label}</a>`).join("")}</nav></div></header>
 <main id="main" tabindex="-1" class="container">${page.body}</main>
 ${page.body.includes('class="scientific-figure"') ? figureViewer() : ""}
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/">${e(site.title)}</a><p>${e(site.department)}<br>${e(site.institution)}<br>${e(site.location)}</p></div><div><p>Contact</p><a href="mailto:${e(site.email)}">${e(site.email)}</a><p>${e(facultyName)} <span aria-hidden="true">/</span> ${e(site.facultyRole)}</p></div><div class="footer-links"><a href="/research/">Research</a><a href="/people/">People</a><a href="/publication/">Publications</a><a href="/cv/">Curriculum vitae</a></div></div><div class="footer-bottom"><span>Data Science Lab <span aria-hidden="true">&middot;</span> ${e(site.institution)}</span><a href="#main">Back to top <span aria-hidden="true">&#8593;</span></a></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/">${e(site.title)}</a><p>${e(site.department)}<br>${e(site.institution)}<br>${e(site.location)}</p></div><div><p>Contact</p><a href="mailto:${e(site.email)}">${e(site.email)}</a><p>${e(facultyName)} <span aria-hidden="true">/</span> ${e(site.facultyRole)}</p></div><div class="footer-links"><a href="/research/">Research</a><a href="/people/">People</a><a href="/publication/">Publications</a><a href="/cv/">Curriculum vitae</a></div></div><div class="footer-bottom"><span>Data Science Lab, ${e(site.institution)}</span><a href="#main">Back to top <span aria-hidden="true">&#8593;</span></a></div></footer>
 </body></html>`;
 }
 

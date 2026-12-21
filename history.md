@@ -1,5 +1,9 @@
 # Website History
 
+## Footer and funding separators | 2026-12-20
+
+Replaced middle dots with commas in the shared footer (22), CV funding headings (16) and Research funding summaries (34). All 22 HTML files matched the previous build with only those replacements, and the other 59 files were byte-identical. All 553 tests passed. Chromium and Firefox checked every page at 375 and 1440 pixels; automated accessibility checks covered Home, CV and Healthcare & Biomechanics at both widths in Chromium.
+
 ## Virtual qualification of metal parts | 2026-12-17
 
 Added the approved five-part overview and original PNG to Research, AI for Engineering Processes, Advanced Manufacturing & Materials, and Virtual Testing & Qualification. The index now pads only single-digit numbers, preserving 01 through 09 and displaying 10 correctly. All four pages matched the expected additions; the other 76 files were byte-identical. Chromium and Firefox checks covered mobile and desktop text, accessibility, keyboard focus, zoom and no-script original image access.

@@ -105,7 +105,7 @@ export function createResearchBrowsePages(groups, lab, img, originals = new Map(
       section("Publications", item.publications, (publication) => '<li><h3><span class="research-browse-reference">[' + e(publication.displayId) + ']</span> <a href="/publication/#' + e(anchor(publication.id)) + '">' + e(publication.title) + '</a></h3>' + publicationDetails(publication) + '</li>') +
       section("Funded Research", item.funding, (award) => {
         const start = award.startNote;
-        return '<li><h3><a href="/cv/">' + e(award.title) + '</a></h3><p class="small">' + [award.sponsor, award.role, award.period].map(e).join(" &middot; ") + '</p>' + (start ? '<p class="small research-browse-start">' + e(start) + '</p>' : "") + '</li>';
+        return '<li><h3><a href="/cv/">' + e(award.title) + '</a></h3><p class="small">' + [award.sponsor, award.role, award.period].map(e).join(", ") + '</p>' + (start ? '<p class="small research-browse-start">' + e(start) + '</p>' : "") + '</li>';
       }),
   })));
 }

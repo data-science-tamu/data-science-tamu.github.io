@@ -1,5 +1,7 @@
 # Academic Website Release Tasks
 
+- [x] Verify comma spacing across the footer and funding displays, and preserve all other output.
+
 - [x] Confirm the virtual qualification project, exact copy, category placement, accessible figure and unchanged surrounding pages.
 
 - [x] Verify the exact Crider overview, unchanged figure and full-size link on all four pages.
