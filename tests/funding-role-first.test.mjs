@@ -13,11 +13,11 @@ test('every grant is a bold role-first top-level bullet with nested title and de
   const body = createPages(site, lab, images).find(p => p.route === '/cv/').body;
   const section = body.split('<h2>Research Funding</h2>')[1].split('</section>')[0];
   const rows = lab.faculty.funding.items.map(item => {
-    const lead = `${escape(item.role)}, ${escape(item.sponsor)} &middot; ${escape(item.period)} &middot; ${escape(item.amount)}`;
+    const lead = `${escape(item.role)}, ${escape(item.sponsor)}, ${escape(item.period)}, ${escape(item.amount)}`;
     const title = item.href ? `<a href="${escape(item.href)}">${escape(item.title)}</a>` : escape(item.title);
     return `<li><h3 class="funding-lead">${lead}</h3><ul><li>${title}</li>${item.details ? `<li>${escape(item.details)}</li>` : ''}</ul></li>`;
   });
-  assert.ok(section.includes(`<ul class="funding-list">${rows.join('')}</ul>`));
+  assert.equal(section, `</div><div><p>${escape(lab.faculty.funding.summary)}</p><ul class="funding-list">${rows.join('')}</ul></div>`);
   const css = read('public/assets/site.css');
   const leadStyle = css.match(/\.funding-list \.funding-lead\s*\{([^}]+)\}/)?.[1] || '';
   assert.match(leadStyle, /font-weight:\s*700;/);

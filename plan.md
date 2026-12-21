@@ -1,5 +1,7 @@
 # Website Plan
 
+The footer and funding separator checks are recorded in history.md.
+
 The virtual qualification project and Research index checks are recorded in history.md.
 
 Crider overview verification is recorded in history.md.

@@ -47,8 +47,8 @@ export function beforeTptIndex(index) {
   return data;
 }
 
-export const tptFundingRow = '<li><h3 class="funding-lead">Co-PI, ' + escape(tptAward.sponsor) + ' &middot; ' + tptAward.period + ' &middot; ' + tptAward.amount + '</h3><ul><li>' + tptAward.title + '</li><li>' + tptAward.details + '</li></ul></li>';
-const tptBrowseRow = '<li><h3><a href="/cv/">' + tptAward.title + '</a></h3><p class="small">' + escape(tptAward.sponsor) + ' &middot; Co-PI &middot; ' + tptAward.period + '</p><p class="small research-browse-start">Starts March 2027 (scheduled start).</p></li>';
+export const tptFundingRow = '<li><h3 class="funding-lead">Co-PI, ' + escape(tptAward.sponsor) + ', ' + tptAward.period + ', ' + tptAward.amount + '</h3><ul><li>' + tptAward.title + '</li><li>' + tptAward.details + '</li></ul></li>';
+const tptBrowseRow = '<li><h3><a href="/cv/">' + tptAward.title + '</a></h3><p class="small">' + escape(tptAward.sponsor) + ', Co-PI, ' + tptAward.period + '</p><p class="small research-browse-start">Starts March 2027 (scheduled start).</p></li>';
 const partnerList = (items) => '<h3>Funding Partners</h3><ul class="partner-list">' + items.map((item) => '<li>' + escape(item) + '</li>').join("") + '</ul>';
 function replaceExact(html, fragment, previous = "") {
   assert.equal(html.split(fragment).length - 1, 1, message + ": rendered fragment");

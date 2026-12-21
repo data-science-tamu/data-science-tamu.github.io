@@ -1,5 +1,7 @@
 # Codebase Guide
 
+Use a comma followed by one space between fields in the shared footer and CV grant headings in [`src/templates.mjs`](../src/templates.mjs) and in Research funding summaries in [`src/research-index.mjs`](../src/research-index.mjs). Keep separators in the renderers, not in the underlying records.
+
 For a new award, match its exact title in the relevant `funding` array in [the research index](../content/research-index.json) to the record in [lab content](../content/lab.json). The Healthcare & Biomechanics page uses this reference for the TPT award. The home partner list is separate. Count each project total once, not the additional shares in amount labels. See [source provenance](../docs/source-provenance.md) and the [CV manifest](../content/cv-current.json).
 
 The HTML CV's `fundingItem` renderer in [`src/templates.mjs`](../src/templates.mjs) reads the faculty role from [`content/lab.json`](../content/lab.json), not the collaborator notes. Each grant is a top-level bullet with a bold black role-first heading at body size. Its title and optional collaborator notes are distinct nested bullets. Funding-specific styles live in [`public/assets/site.css`](../public/assets/site.css).
